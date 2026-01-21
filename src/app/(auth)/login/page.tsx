@@ -35,55 +35,72 @@ export default function LoginPage() {
     setError(null);
     setIsPending(true);
 
-    const adminEmail = 'dk3624897@gmail.com';
-    const isAdminLogin = email.toLowerCase() === adminEmail;
+    const isAdminLogin = email.toLowerCase() === 'dk3624897@gmail.com';
 
+    // Handle Admin Login separately for clarity
+    if (isAdminLogin) {
+      if (password !== 'IEEC2026') {
+        const adminError = "The password for the CECO account is incorrect.";
+        setError(adminError);
+        toast({ title: 'Admin Login Failed', description: adminError, variant: 'destructive' });
+        setIsPending(false);
+        return;
+      }
+
+      try {
+        // Try to sign in first
+        await signInWithEmailAndPassword(auth, email, password);
+        router.push('/dashboard/admin');
+      } catch (signInError: any) {
+        // If sign-in fails because the user doesn't exist, create it
+        if (signInError.code === 'auth/user-not-found' || signInError.code === 'auth/invalid-credential') {
+          try {
+            await createUserWithEmailAndPassword(auth, email, password);
+            // Successful creation also signs the user in
+            router.push('/dashboard/admin');
+          } catch (createError: any) {
+            // If creation fails because the email is already in use, it means user exists but the password was incorrect during the initial signIn.
+            if (createError.code === 'auth/email-already-in-use') {
+                 const passError = "The CECO account exists, but the password provided was incorrect.";
+                 setError(passError);
+                 toast({ title: 'Admin Login Failed', description: passError, variant: 'destructive' });
+            } else {
+                // Another error during creation
+                const creationError = "An unexpected error occurred while setting up the admin account.";
+                setError(creationError);
+                toast({ title: 'Admin Setup Failed', description: creationError, variant: 'destructive' });
+            }
+          }
+        } else {
+            // Other sign-in error for admin (e.g. network issue)
+            const genericAdminError = "An unexpected error occurred during admin sign-in.";
+            setError(genericAdminError);
+            toast({ title: 'Admin Login Failed', description: genericAdminError, variant: 'destructive' });
+        }
+      } finally {
+        setIsPending(false);
+      }
+      return; // End execution for admin
+    }
+
+
+    // Handle Regular Organization Login
     try {
       await signInWithEmailAndPassword(auth, email, password);
-      
-      if (isAdminLogin) {
-         router.push('/dashboard/admin');
-      } else {
-        router.push('/dashboard');
+      router.push('/dashboard');
+    } catch (error: any) {
+      let errorMessage = "Invalid credentials. Please check your email and password.";
+      if (error.code === 'auth/user-not-found') {
+        errorMessage = "No account found with this email. Please register first.";
+      } else if (error.code === 'auth/wrong-password' || error.code === 'auth/invalid-credential') {
+        errorMessage = "The password you entered is incorrect. Please try again.";
       }
-    } catch (signInErr: any) {
-      // Special "create-on-the-fly" logic for the admin user
-      const isCorrectAdminPassword = password === 'IEEC2026';
-      
-      if (isAdminLogin && isCorrectAdminPassword && (signInErr.code === 'auth/user-not-found' || signInErr.code === 'auth/invalid-credential')) {
-        try {
-          // Attempt to create the admin account
-          await createUserWithEmailAndPassword(auth, email, password);
-          // If successful, user is also signed in, so we can redirect
-          router.push('/dashboard/admin');
-        } catch (createErr: any) {
-          // This catch block runs if createUserWithEmailAndPassword fails.
-          let errorMessage;
-          if (createErr.code === 'auth/email-already-in-use') {
-            // This implies the user exists, but the password for signIn was wrong.
-            errorMessage = "The password you entered is incorrect. Please try again.";
-          } else {
-            // Another error during creation (e.g., weak password, network issue)
-            errorMessage = "Failed to set up admin account. Please contact support.";
-          }
-          setError(errorMessage);
-          toast({ title: 'Login Failed', description: errorMessage, variant: 'destructive' });
-        }
-      } else {
-        // Generic error handling for all other cases
-        let errorMessage = "Invalid email or password.";
-        if (signInErr.code === 'auth/wrong-password' || signInErr.code === 'auth/invalid-credential') {
-            errorMessage = "The password you entered is incorrect. Please try again.";
-        } else if (signInErr.code === 'auth/user-not-found') {
-            errorMessage = "No account found with this email address.";
-        }
-        setError(errorMessage);
-        toast({
-          title: 'Login Failed',
-          description: errorMessage,
-          variant: 'destructive',
-        });
-      }
+      setError(errorMessage);
+      toast({
+        title: 'Login Failed',
+        description: errorMessage,
+        variant: 'destructive',
+      });
     } finally {
       setIsPending(false);
     }
