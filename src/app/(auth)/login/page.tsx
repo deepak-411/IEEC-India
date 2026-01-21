@@ -1,8 +1,8 @@
 'use client';
 
-import { useFormState } from 'react-dom';
 import Link from 'next/link';
 import { useFormStatus } from 'react-dom';
+import { useActionState, useEffect } from 'react';
 import { loginAction } from '@/app/actions';
 
 import { Button } from '@/components/ui/button';
@@ -11,7 +11,6 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Logo } from '@/components/logo';
 import { useToast } from '@/hooks/use-toast';
-import { useEffect } from 'react';
 
 function SubmitButton() {
   const { pending } = useFormStatus();
@@ -23,7 +22,7 @@ function SubmitButton() {
 }
 
 export default function LoginPage() {
-  const [state, formAction] = useFormState(loginAction, { error: null });
+  const [state, formAction] = useActionState(loginAction, { error: null });
   const { toast } = useToast();
 
   useEffect(() => {

@@ -1,8 +1,8 @@
 'use client';
 
-import { useFormState, useFormStatus } from 'react-dom';
+import { useFormStatus } from 'react-dom';
 import Link from 'next/link';
-import { useEffect } from 'react';
+import { useActionState, useEffect } from 'react';
 import { useToast } from '@/hooks/use-toast';
 import { registerAction } from '@/app/actions';
 
@@ -23,7 +23,7 @@ function SubmitButton() {
 }
 
 export default function RegisterPage() {
-  const [state, formAction] = useFormState(registerAction, { error: null });
+  const [state, formAction] = useActionState(registerAction, { error: null });
   const { toast } = useToast();
 
   useEffect(() => {
