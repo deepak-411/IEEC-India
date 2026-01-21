@@ -26,7 +26,21 @@ let users: User[] = [
         organizationType: 'government_body',
         email: 'dk3624897@gmail.com',
         password: 'IEEC2026',
-    }
+    },
+    {
+        id: '2',
+        organizationName: 'Delhi Public School',
+        organizationType: 'school',
+        email: 'dps@example.com',
+        password: 'password123',
+    },
+    {
+        id: '3',
+        organizationName: 'Mumbai University',
+        organizationType: 'university',
+        email: 'mu@example.com',
+        password: 'password123',
+    },
 ];
 let paperRequests: PaperRequest[] = [
     {

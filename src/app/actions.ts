@@ -32,23 +32,18 @@ export async function loginAction(prevState: any, formData: FormData) {
   }
 
   // Simulated organization login
-  const user = await getUser(email.toLowerCase());
+  const user = await getUser(email);
 
-  if (!user) {
+  if (!user || user.password !== password) {
     return { error: 'Invalid email or password.' };
   }
   
-  // In a real app, you would compare hashed passwords.
-  if (user && user.password && password === user.password) {
-     cookies().set('session', JSON.stringify({ email: user.email, role: 'organization', name: user.organizationName, organizationType: user.organizationType }), {
-      httpOnly: true,
-      maxAge: MAX_AGE,
-      path: '/',
-    });
-    redirect('/dashboard');
-  }
-
-  return { error: 'Invalid email or password.' };
+  cookies().set('session', JSON.stringify({ email: user.email, role: 'organization', name: user.organizationName, organizationType: user.organizationType }), {
+    httpOnly: true,
+    maxAge: MAX_AGE,
+    path: '/',
+  });
+  redirect('/dashboard');
 }
 
 const registerSchema = z.object({
