@@ -19,7 +19,7 @@ export function Logo() {
       ) : (
         <div className="w-10 h-10 bg-primary rounded-full" />
       )}
-      <span className="hidden sm:inline-block font-bold text-lg font-headline">
+      <span className="font-bold text-lg font-headline">
         IEEC
       </span>
     </Link>

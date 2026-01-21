@@ -11,28 +11,23 @@ export function Header() {
     return (
         <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
             <div className="container mx-auto flex h-14 max-w-screen-2xl items-center">
-                <div className="mr-4 hidden md:flex">
-                    <Logo />
+                <div className="flex flex-1 items-center justify-start">
+                  <Logo />
                 </div>
                 
-                <div className="flex flex-1 items-center justify-between space-x-2 md:justify-center">
-                    <div className="md:hidden">
-                        <Logo />
-                    </div>
-                    <nav className="hidden md:flex md:items-center md:space-x-6 text-sm font-medium">
-                        {navItems.map((item) => (
-                            <Link
-                                key={item.name}
-                                href={item.href}
-                                className="transition-colors hover:text-foreground/80 text-foreground/60"
-                            >
-                                {item.name}
-                            </Link>
-                        ))}
-                    </nav>
-                </div>
+                <nav className="hidden md:flex md:items-center md:space-x-6 text-sm font-medium">
+                    {navItems.map((item) => (
+                        <Link
+                            key={item.name}
+                            href={item.href}
+                            className="transition-colors hover:text-foreground/80 text-foreground/60"
+                        >
+                            {item.name}
+                        </Link>
+                    ))}
+                </nav>
 
-                <div className="flex items-center justify-end space-x-2">
+                <div className="flex flex-1 items-center justify-end space-x-2">
                      <Button asChild variant="ghost">
                         <Link href="/login">Login</Link>
                     </Button>
