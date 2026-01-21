@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { signInWithEmailAndPassword } from 'firebase/auth';
+import { signInWithEmailAndPassword, createUserWithEmailAndPassword } from 'firebase/auth';
 import { auth } from '@/firebase';
 
 import { Button } from '@/components/ui/button';
@@ -35,24 +35,44 @@ export default function LoginPage() {
     setError(null);
     setIsPending(true);
 
-    try {
-      const userCredential = await signInWithEmailAndPassword(auth, email, password);
-      const user = userCredential.user;
+    const adminEmail = 'dk3624897@gmail.com';
+    const isAdminLogin = email === adminEmail;
 
-      // Hardcoded admin check
-      if (user.email === 'dk3624897@gmail.com') {
+    try {
+      await signInWithEmailAndPassword(auth, email, password);
+      
+      if (isAdminLogin) {
          router.push('/dashboard/admin');
       } else {
         router.push('/dashboard');
       }
     } catch (err: any) {
-      let errorMessage = "Invalid email or password.";
-      setError(errorMessage);
-      toast({
-        title: 'Login Failed',
-        description: errorMessage,
-        variant: 'destructive',
-      });
+      // If the admin user is not found, create it on the fly.
+      // This is a one-time setup for the CECO account.
+      if (isAdminLogin && err.code === 'auth/user-not-found' && password === 'IEEC2026') {
+        try {
+          await createUserWithEmailAndPassword(auth, email, password);
+          // Now that the user is created, redirect to admin dashboard
+          router.push('/dashboard/admin');
+        } catch (createErr: any) {
+           const errorMessage = "Failed to auto-setup admin account. Please contact support.";
+           setError(errorMessage);
+           toast({ title: 'Admin Setup Failed', description: errorMessage, variant: 'destructive' });
+        }
+      } else {
+        let errorMessage = "Invalid email or password.";
+        if (err.code === 'auth/wrong-password') {
+            errorMessage = "The password you entered is incorrect. Please try again.";
+        } else if (err.code === 'auth/user-not-found') {
+            errorMessage = "No account found with this email address.";
+        }
+        setError(errorMessage);
+        toast({
+          title: 'Login Failed',
+          description: errorMessage,
+          variant: 'destructive',
+        });
+      }
     } finally {
       setIsPending(false);
     }
