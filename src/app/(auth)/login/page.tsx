@@ -47,28 +47,7 @@ export default function LoginPage() {
         router.push('/dashboard');
       }
     } catch (error: any) {
-        let errorMessage = `An unexpected error occurred during login.`;
-        if (error.code === 'auth/requests-to-this-api-identitytoolkit-method-google.cloud.identitytoolkit.v1.authenticationservice.signinwithpassword-are-blocked') {
-            errorMessage = 'ACTION REQUIRED: Email/Password sign-in is disabled. Please enable it in your Firebase Console under Authentication > Sign-in method.';
-        } else {
-            switch (error.code) {
-                case 'auth/user-not-found':
-                case 'auth/invalid-credential':
-                    errorMessage = `No account found with this email. Please check for typos or register.`;
-                    if (isAdminLogin) errorMessage = 'Admin account does not exist.';
-                    break;
-                case 'auth/wrong-password':
-                    errorMessage = `The password you entered is incorrect. Please try again.`;
-                    break;
-                case 'auth/api-key-not-valid':
-                    errorMessage = 'The Firebase API Key is not valid. Please check your project configuration.';
-                    break;
-                default:
-                    errorMessage = error.message || `An unexpected error occurred during login.`;
-                    break;
-            }
-        }
-        setError(errorMessage);
+        setError(error.message || 'An unexpected error occurred during login.');
     } finally {
       setIsPending(false);
     }
