@@ -21,8 +21,8 @@ export async function loginAction(prevState: any, formData: FormData) {
   const { email, password } = validation.data;
 
   // Hardcoded Chief Exam Cell Officer
-  if (email === 'dk3624897@gmail.com' && password === 'IEEC2026') {
-    cookies().set('session', JSON.stringify({ email, role: 'admin' }), {
+  if (email.toLowerCase() === 'dk3624897@gmail.com' && password === 'IEEC2026') {
+    cookies().set('session', JSON.stringify({ email: email.toLowerCase(), role: 'admin' }), {
       httpOnly: true,
       maxAge: MAX_AGE,
       path: '/',

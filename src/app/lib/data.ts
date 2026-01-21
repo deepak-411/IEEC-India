@@ -46,12 +46,14 @@ export async function getRegisteredUsers(): Promise<User[]> {
 }
 
 export async function getUser(email: string): Promise<User | undefined> {
-  return Promise.resolve(users.find(user => user.email === email));
+  const lowerCaseEmail = email.toLowerCase();
+  return Promise.resolve(users.find(user => user.email.toLowerCase() === lowerCaseEmail));
 }
 
 export async function createUser(user: User): Promise<User> {
-  users.push(user);
-  return Promise.resolve(user);
+  const newUser = { ...user, email: user.email.toLowerCase() };
+  users.push(newUser);
+  return Promise.resolve(newUser);
 }
 
 // --- Paper Request Functions ---
