@@ -1,6 +1,8 @@
 import { Header } from '@/components/layout/header';
 import { Footer } from '@/components/layout/footer';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { Target, Eye, Trophy } from 'lucide-react';
 
 const problemPoints = [
   {
@@ -16,21 +18,6 @@ const problemPoints = [
     description: "The entire chain of custody, from creation to printing and distribution, is fraught with security risks that are difficult to manage.",
   },
 ];
-
-const foundationPoints = [
-    {
-        title: "Our Aim",
-        description: "To develop a secure, transparent, and efficient examination system that restores faith in the integrity of academic and government assessments across India."
-    },
-    {
-        title: "Our Mission",
-        description: "To eliminate paper leaks, cheating, and manual errors by leveraging AI-powered question paper generation and a secure, end-to-end digital examination platform."
-    },
-    {
-        title: "Our Vision",
-        description: "To become the national standard for examination conduct, where every deserving candidate's future is determined by merit, not by systemic flaws."
-    }
-]
 
 export default function AboutUsPage() {
   return (
@@ -71,24 +58,57 @@ export default function AboutUsPage() {
              </div>
         </section>
 
-        {/* Mission, Vision Section */}
+        {/* A Framework for Trust and Excellence Section */}
         <section className="bg-muted/30 py-12 md:py-20">
-            <div className="container mx-auto px-4">
-                 <div className="text-center mb-12">
-                     <h2 className="text-3xl font-bold font-headline">Our Foundation</h2>
-                 </div>
-                 <div className="grid md:grid-cols-3 gap-8 text-center">
-                     {foundationPoints.map((item, index) => (
-                         <Card key={index}>
-                            <CardHeader>
-                                <CardTitle className="font-headline text-xl text-primary/80">{item.title}</CardTitle>
-                            </CardHeader>
-                            <CardContent>
-                                <p className="text-muted-foreground">{item.description}</p>
-                            </CardContent>
-                         </Card>
-                     ))}
-                 </div>
+            <div className="container mx-auto px-4 max-w-4xl">
+                <div className="text-center mb-12">
+                    <h2 className="text-3xl md:text-4xl font-bold font-headline">A Framework for Trust and Excellence</h2>
+                    <p className="text-muted-foreground mt-4 leading-relaxed">
+                        The Indian Education Exam Cell (IEEC) provides an end-to-end ecosystem designed to eliminate vulnerabilities and automate the examination lifecycle with unparalleled privacy, efficiency, and integrity.
+                    </p>
+                </div>
+                
+                <Accordion type="single" collapsible className="w-full" defaultValue="item-3">
+                    <AccordionItem value="item-1">
+                        <AccordionTrigger className="text-left hover:no-underline">
+                            <div className="flex items-center gap-4">
+                                <Target className="w-6 h-6 text-primary flex-shrink-0" />
+                                <span className="text-lg font-semibold">Our Aim: To Eradicate Examination Malpractice</span>
+                            </div>
+                        </AccordionTrigger>
+                        <AccordionContent>
+                            <p className="pl-10 text-muted-foreground">
+                                Our aim is to build a secure, transparent, and efficient examination system that restores faith in academic and government assessments across India by eliminating malpractice and ensuring integrity at every stage.
+                            </p>
+                        </AccordionContent>
+                    </AccordionItem>
+                    <AccordionItem value="item-2">
+                        <AccordionTrigger className="text-left hover:no-underline">
+                            <div className="flex items-center gap-4">
+                                <Eye className="w-6 h-6 text-primary flex-shrink-0" />
+                                <span className="text-lg font-semibold">Our Vision: A National Standard for Assessment</span>
+                            </div>
+                        </AccordionTrigger>
+                        <AccordionContent>
+                            <p className="pl-10 text-muted-foreground">
+                                Our vision is to become the national standard for examination conduct. We believe every candidate's future should be determined by merit alone, free from systemic flaws, ensuring fair and equitable assessment for all.
+                            </p>
+                        </AccordionContent>
+                    </AccordionItem>
+                    <AccordionItem value="item-3">
+                        <AccordionTrigger className="text-left hover:no-underline">
+                            <div className="flex items-center gap-4">
+                                <Trophy className="w-6 h-6 text-primary flex-shrink-0" />
+                                <span className="text-lg font-semibold">Our Mission: Revolutionizing Exam Creation & Delivery</span>
+                            </div>
+                        </AccordionTrigger>
+                        <AccordionContent>
+                            <p className="pl-10 text-muted-foreground">
+                                Our mission is to empower educators and administrators by equipping them with an AI-driven platform that upholds the highest standards of academic integrity. We are committed to revolutionizing both the creation of examination content and its secure delivery, whether online or offline.
+                            </p>
+                        </AccordionContent>
+                    </AccordionItem>
+                </Accordion>
             </div>
         </section>
       </main>
