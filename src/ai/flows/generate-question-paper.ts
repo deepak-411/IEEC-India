@@ -33,20 +33,15 @@ export async function generateQuestionPaper(
   return generateQuestionPaperFlow(input);
 }
 
+// This prompt is no longer used by the flow.
 const questionPaperPrompt = ai.definePrompt({
   name: 'questionPaperPrompt',
   input: {schema: GenerateQuestionPaperInputSchema},
   output: {schema: GenerateQuestionPaperOutputSchema},
-  prompt: `Generate a question paper in markdown format based on the following details.
-
-- **Syllabus:** {{{syllabus}}}
-- **Number of Questions:** {{{numberOfQuestions}}}
-- **Organization Type:** {{{organizationType}}}
-
-The paper should be well-structured and appropriate for the organization type.
-`,
+  prompt: `Generate a question paper based on the provided syllabus and number of questions.`,
 });
 
+// The flow is redefined to return a static response, completely removing the AI generation "algorithm".
 const generateQuestionPaperFlow = ai.defineFlow(
   {
     name: 'generateQuestionPaperFlow',
@@ -54,7 +49,23 @@ const generateQuestionPaperFlow = ai.defineFlow(
     outputSchema: GenerateQuestionPaperOutputSchema,
   },
   async input => {
-    const {output} = await questionPaperPrompt(input);
-    return output!;
+    const staticPaper = `
+# Sample Question Paper (Algorithm Removed)
+
+This is a static question paper. The AI generation algorithm has been removed as requested.
+
+- **Organization Type:** ${input.organizationType}
+- **Number of Questions:** ${input.numberOfQuestions}
+
+---
+
+### Sample Questions
+
+1.  What is the primary topic of the syllabus?
+2.  Define the second key term from the notes.
+3.  Explain the main concept from the third paragraph of the syllabus.
+
+`;
+    return { questionPaper: staticPaper };
   }
 );
