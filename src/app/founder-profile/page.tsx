@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Header } from '@/components/layout/header';
 import { Footer } from '@/components/layout/footer';
@@ -25,33 +25,28 @@ export default function FounderProfilePage() {
       <main className="flex-1">
         <div className="container mx-auto max-w-4xl py-12 px-4">
           <Card>
-            <div className="md:flex">
-              <div className="md:w-1/3 bg-muted/30 p-8 flex flex-col items-center justify-center">
-                {founderImage && (
-                  <Image
-                    src={founderImage.imageUrl}
-                    alt="Founder Deepak Kumar"
-                    width={200}
-                    height={200}
-                    className="rounded-full object-cover border-4 border-primary/20 shadow-lg"
-                    data-ai-hint={founderImage.imageHint}
-                  />
-                )}
-                <h1 className="mt-4 text-2xl font-bold text-center font-headline">Deepak Kumar</h1>
-                <p className="text-sm text-muted-foreground text-center">Founder & Chief Exam Cell Officer (CECO)</p>
-                <Badge variant="outline" className="mt-2">IEEC, India</Badge>
-              </div>
-              <div className="md:w-2/3 p-8">
-                 <div className="mb-8">
-                    <h1 className="text-3xl font-bold font-headline text-primary">Founder's Profile</h1>
+            <div className="border-b bg-muted/30 p-8 flex flex-col items-center justify-center text-center">
+              {founderImage && (
+                <Image
+                  src={founderImage.imageUrl}
+                  alt="Founder Deepak Kumar"
+                  width={150}
+                  height={150}
+                  className="rounded-full object-cover border-4 border-primary/20 shadow-lg"
+                  data-ai-hint={founderImage.imageHint}
+                />
+              )}
+              <h1 className="mt-4 text-3xl font-bold font-headline">Deepak Kumar</h1>
+              <p className="text-md text-muted-foreground">Founder & Chief Exam Cell Officer (CECO)</p>
+              <Badge variant="outline" className="mt-2">IEEC, India</Badge>
+            </div>
+            <div className="p-8">
+              {sections.map((section, index) => (
+                <div key={index} className="mb-8">
+                  <h2 className="text-2xl font-semibold mb-3 font-headline text-primary">{section.title}</h2>
+                  <p className="text-muted-foreground leading-relaxed" dangerouslySetInnerHTML={{ __html: section.content }}></p>
                 </div>
-                {sections.map((section, index) => (
-                  <div key={index} className="mb-6">
-                    <h2 className="text-xl font-semibold mb-2 font-headline text-primary">{section.title}</h2>
-                    <p className="text-muted-foreground leading-relaxed" dangerouslySetInnerHTML={{ __html: section.content }}></p>
-                  </div>
-                ))}
-              </div>
+              ))}
             </div>
           </Card>
         </div>
