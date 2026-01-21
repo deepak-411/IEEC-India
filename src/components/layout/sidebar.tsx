@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { Home, User, FileText, LogOut, Shield } from 'lucide-react';
 import { signOut } from 'firebase/auth';
-import { auth } from '@/firebase';
+import { useAuth } from '@/firebase';
 
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
@@ -18,10 +18,12 @@ interface SidebarProps extends React.HTMLAttributes<HTMLDivElement> {
 export function Sidebar({ className, user }: SidebarProps) {
   const pathname = usePathname();
   const router = useRouter();
+  const auth = useAuth();
   
   const isAdmin = user.role === 'admin';
 
   const handleLogout = async () => {
+    if (!auth) return;
     await signOut(auth);
     router.push('/login');
   };

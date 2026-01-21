@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { signInWithEmailAndPassword } from 'firebase/auth';
-import { auth } from '@/firebase';
+import { useAuth } from '@/firebase';
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
@@ -22,6 +22,7 @@ function SubmitButton({ isPending, text }: { isPending: boolean, text: string })
 }
 
 export default function LoginPage() {
+  const auth = useAuth();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
@@ -45,6 +46,11 @@ export default function LoginPage() {
           case 'auth/api-key-not-valid':
               errorMessage = 'Firebase API Key is not valid. Please check your project configuration.';
               break;
+          case 'auth/identity-toolkit-api-has-not-been-used-in-project':
+          case 'auth/operation-not-allowed':
+          case 'auth/requests-to-this-api-identitytoolkit-method-google.cloud.identitytoolkit.v1.authenticationservice.signinwithpassword-are-blocked':
+              errorMessage = 'Email/Password sign-in is not enabled for this project. Please enable it in the Firebase console.';
+              break;
           default:
               errorMessage = error.message || `An unexpected error occurred during login.`;
               break;
@@ -66,6 +72,9 @@ export default function LoginPage() {
     const isAdminLogin = email.toLowerCase() === 'dk3624897@gmail.com';
 
     try {
+      if (!auth) {
+        throw new Error('Firebase Auth is not initialized.');
+      }
       await signInWithEmailAndPassword(auth, email, password);
       if (isAdminLogin) {
         router.push('/dashboard/admin');

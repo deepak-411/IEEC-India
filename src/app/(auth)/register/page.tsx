@@ -6,7 +6,7 @@ import { useRouter } from 'next/navigation';
 import { useToast } from '@/hooks/use-toast';
 import { createUserWithEmailAndPassword } from 'firebase/auth';
 import { doc, setDoc } from 'firebase/firestore';
-import { auth, db } from '@/firebase';
+import { useAuth, useFirestore } from '@/firebase';
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
@@ -24,6 +24,8 @@ function SubmitButton({ isPending }: { isPending: boolean }) {
 }
 
 export default function RegisterPage() {
+  const auth = useAuth();
+  const db = useFirestore();
   const [organizationName, setOrganizationName] = useState('');
   const [organizationType, setOrganizationType] = useState('');
   const [email, setEmail] = useState('');
@@ -55,6 +57,9 @@ export default function RegisterPage() {
 
     setIsPending(true);
     try {
+      if (!auth || !db) {
+        throw new Error('Firebase is not initialized correctly.');
+      }
       const userCredential = await createUserWithEmailAndPassword(auth, email, password);
       const user = userCredential.user;
 
@@ -82,6 +87,11 @@ export default function RegisterPage() {
         case 'auth/api-key-not-valid':
           errorMessage = 'Firebase API Key is not valid. Please check your project configuration.';
           break;
+        case 'auth/identity-toolkit-api-has-not-been-used-in-project':
+        case 'auth/operation-not-allowed':
+        case 'auth/requests-to-this-api-identitytoolkit-method-google.cloud.identitytoolkit.v1.authenticationservice.signinwithpassword-are-blocked':
+            errorMessage = 'Email/Password sign-in is not enabled for this project. Please enable it in the Firebase console.';
+            break;
         default:
           errorMessage = err.message || 'An unexpected error occurred during registration.';
           break;
