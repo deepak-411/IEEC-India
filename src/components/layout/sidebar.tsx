@@ -1,14 +1,15 @@
 'use client';
 
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { Home, User, FileText, LogOut, Shield } from 'lucide-react';
+import { signOut } from 'firebase/auth';
+import { auth } from '@/firebase';
 
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { Logo } from '@/components/logo';
 import { UserSession } from '@/app/lib/auth';
-import { logoutAction } from '@/app/actions';
 
 interface SidebarProps extends React.HTMLAttributes<HTMLDivElement> {
   user: UserSession;
@@ -16,8 +17,14 @@ interface SidebarProps extends React.HTMLAttributes<HTMLDivElement> {
 
 export function Sidebar({ className, user }: SidebarProps) {
   const pathname = usePathname();
+  const router = useRouter();
   
   const isAdmin = user.role === 'admin';
+
+  const handleLogout = async () => {
+    await signOut(auth);
+    router.push('/login');
+  };
 
   const commonRoutes = [
     {
@@ -76,12 +83,10 @@ export function Sidebar({ className, user }: SidebarProps) {
           </nav>
         </div>
         <div className="mt-auto p-4">
-          <form action={logoutAction}>
-            <Button size="sm" className="w-full" variant="ghost">
+            <Button size="sm" className="w-full" variant="ghost" onClick={handleLogout}>
               <LogOut className="h-4 w-4 mr-2" />
               Sign Out
             </Button>
-          </form>
         </div>
       </div>
     </div>

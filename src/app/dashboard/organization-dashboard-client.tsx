@@ -1,61 +1,115 @@
 'use client';
-import { useActionState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
+import { collection, addDoc, query, where, getDocs, serverTimestamp, orderBy } from 'firebase/firestore';
+import { db } from '@/firebase';
+import { useAuth } from '@/contexts/auth-context';
+
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
-import { createPaperRequestAction } from '@/app/actions';
-import { UserSession } from '@/app/lib/auth';
-import { PaperRequest } from '@/app/lib/data';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
-import { useFormStatus } from 'react-dom';
+import { Skeleton } from '@/components/ui/skeleton';
 
-function SubmitButton() {
-  const { pending } = useFormStatus();
-  return (
-    <Button type="submit" disabled={pending}>
-      {pending ? 'Submitting...' : 'Submit Request'}
-    </Button>
-  );
-}
+type PaperRequest = {
+    id: string;
+    organizationName: string;
+    subject: string;
+    class: string;
+    marks: number;
+};
 
-export function OrganizationDashboardClient({ user, initialRequests }: { user: UserSession, initialRequests: PaperRequest[] }) {
-    const [state, formAction] = useActionState(createPaperRequestAction, { error: null, success: false });
+export function OrganizationDashboardClient() {
+    const { user, loading: authLoading } = useAuth();
+    const [requests, setRequests] = useState<PaperRequest[]>([]);
+    const [loadingData, setLoadingData] = useState(true);
+    const [isSubmitting, setIsSubmitting] = useState(false);
     const { toast } = useToast();
     const formRef = useRef<HTMLFormElement>(null);
 
+    const fetchRequests = async (userId: string) => {
+        setLoadingData(true);
+        const q = query(collection(db, "paperRequests"), where("userId", "==", userId), orderBy("createdAt", "desc"));
+        const querySnapshot = await getDocs(q);
+        const reqs = querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as PaperRequest));
+        setRequests(reqs);
+        setLoadingData(false);
+    };
+
     useEffect(() => {
-        if (state.error) {
-            toast({
-                title: 'Submission Failed',
-                description: state.error,
-                variant: 'destructive',
-            });
+        if (user?.uid) {
+            fetchRequests(user.uid);
+        } else if (!authLoading) {
+            setLoadingData(false);
         }
-        if (state.success) {
+    }, [user, authLoading]);
+
+    const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+        e.preventDefault();
+        if (!user || !user.profile) {
+            toast({ title: 'Error', description: 'You must be logged in to submit a request.', variant: 'destructive'});
+            return;
+        }
+
+        setIsSubmitting(true);
+        const formData = new FormData(e.currentTarget);
+        const data = Object.fromEntries(formData.entries());
+
+        try {
+            await addDoc(collection(db, "paperRequests"), {
+                userId: user.uid,
+                organizationName: user.profile.organizationName,
+                organizationType: user.profile.organizationType,
+                subject: data.subject,
+                class: data.class,
+                marks: Number(data.marks),
+                syllabus: data.syllabus,
+                createdAt: serverTimestamp(),
+            });
+            
             toast({
                 title: 'Request Submitted',
                 description: 'Your question paper request has been sent.',
             });
             formRef.current?.reset();
-            // In a real app with a database, you'd revalidate the path
-            // to refresh the request list. For this prototype, a page
-            // refresh will show the new request.
+            // Refetch data
+            await fetchRequests(user.uid);
+
+        } catch (error) {
+            console.error("Error adding document: ", error);
+            toast({ title: 'Submission Failed', description: 'Could not submit your request.', variant: 'destructive'});
+        } finally {
+            setIsSubmitting(false);
         }
-    }, [state, toast]);
+    };
+
+    if (authLoading) {
+        return (
+            <div className="space-y-8">
+                 <Skeleton className="h-12 w-1/2" />
+                 <Skeleton className="h-6 w-3/4" />
+                 <Skeleton className="h-[400px] w-full" />
+                 <Skeleton className="h-[200px] w-full" />
+            </div>
+        )
+    }
+
+    if (!user) {
+        return <p>Redirecting to login...</p>
+    }
 
     return (
         <div className="space-y-8">
             <div>
-                <h1 className="text-3xl font-bold font-headline">Welcome, {user.name}</h1>
+                <h1 className="text-3xl font-bold font-headline">Welcome, {user.profile?.organizationName}</h1>
                 <p className="text-muted-foreground">Request and manage your question papers.</p>
             </div>
 
             <Card asChild>
-                <form ref={formRef} action={formAction}>
+                <form ref={formRef} onSubmit={handleSubmit}>
                     <CardHeader>
                         <CardTitle>Request a New Question Paper</CardTitle>
                         <CardDescription>Fill out the details below. The Chief Exam Cell Officer will generate it for you.</CardDescription>
@@ -85,10 +139,11 @@ export function OrganizationDashboardClient({ user, initialRequests }: { user: U
                                 required
                             />
                         </div>
-                        {state?.error && <p className="text-sm text-destructive">{state.error}</p>}
                     </CardContent>
                     <CardContent>
-                        <SubmitButton />
+                         <Button type="submit" disabled={isSubmitting}>
+                            {isSubmitting ? 'Submitting...' : 'Submit Request'}
+                        </Button>
                     </CardContent>
                 </form>
             </Card>
@@ -99,7 +154,7 @@ export function OrganizationDashboardClient({ user, initialRequests }: { user: U
                     <CardDescription>Your previous requests will appear here.</CardDescription>
                 </CardHeader>
                 <CardContent>
-                    {initialRequests.length > 0 ? (
+                    {loadingData ? <p>Loading requests...</p> : requests.length > 0 ? (
                         <Table>
                             <TableHeader>
                                 <TableRow>
@@ -110,7 +165,7 @@ export function OrganizationDashboardClient({ user, initialRequests }: { user: U
                                 </TableRow>
                             </TableHeader>
                             <TableBody>
-                                {initialRequests.map(req => (
+                                {requests.map(req => (
                                     <TableRow key={req.id}>
                                         <TableCell className="font-medium">{req.subject}</TableCell>
                                         <TableCell>{req.class}</TableCell>

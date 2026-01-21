@@ -1,16 +1,25 @@
 'use client';
 
 import { useState } from 'react';
-import { useActions, useStreamableValue } from 'ai/rsc';
 import { generateQuestionPaper } from '@/ai/flows/generate-question-paper';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Input } from '@/components/ui/input';
-import { PaperRequest } from '@/app/lib/data';
 import ReactMarkdown from 'react-markdown';
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from '@/components/ui/select';
+
+export type PaperRequest = {
+    id: string;
+    organizationName: string;
+    organizationType: 'school' | 'college' | 'university' | 'government_body';
+    subject: string;
+    class: string;
+    marks: number;
+    syllabus: string;
+};
+
 
 export function GeneratePaperClient({ requests }: { requests: PaperRequest[] }) {
   const [selectedRequest, setSelectedRequest] = useState<PaperRequest | null>(null);
@@ -80,11 +89,11 @@ export function GeneratePaperClient({ requests }: { requests: PaperRequest[] }) 
                 <SelectValue placeholder="Select a paper request..." />
               </SelectTrigger>
               <SelectContent>
-                {requests.map((req) => (
+                {requests.length > 0 ? requests.map((req) => (
                   <SelectItem key={req.id} value={req.id}>
                     {req.organizationName} - {req.subject}
                   </SelectItem>
-                ))}
+                )) : <SelectItem value="none" disabled>No requests found</SelectItem>}
               </SelectContent>
             </Select>
           </div>

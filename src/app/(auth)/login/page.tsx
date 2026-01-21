@@ -1,9 +1,10 @@
 'use client';
 
 import Link from 'next/link';
-import { useFormStatus } from 'react-dom';
-import { useActionState, useEffect } from 'react';
-import { loginAction } from '@/app/actions';
+import { useState } from 'react';
+import { useRouter } from 'next/navigation';
+import { signInWithEmailAndPassword } from 'firebase/auth';
+import { auth } from '@/firebase';
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
@@ -12,34 +13,56 @@ import { Label } from '@/components/ui/label';
 import { Logo } from '@/components/logo';
 import { useToast } from '@/hooks/use-toast';
 
-function SubmitButton() {
-  const { pending } = useFormStatus();
+function SubmitButton({ isPending }: { isPending: boolean }) {
   return (
-    <Button type="submit" className="w-full" disabled={pending}>
-      {pending ? 'Signing In...' : 'Sign In'}
+    <Button type="submit" className="w-full" disabled={isPending}>
+      {isPending ? 'Signing In...' : 'Sign In'}
     </Button>
   );
 }
 
 export default function LoginPage() {
-  const [state, formAction] = useActionState(loginAction, { error: null });
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [error, setError] = useState<string | null>(null);
+  const [isPending, setIsPending] = useState(false);
+  
+  const router = useRouter();
   const { toast } = useToast();
 
-  useEffect(() => {
-    if (state?.error) {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setError(null);
+    setIsPending(true);
+
+    try {
+      const userCredential = await signInWithEmailAndPassword(auth, email, password);
+      const user = userCredential.user;
+
+      // Hardcoded admin check
+      if (user.email === 'dk3624897@gmail.com') {
+         router.push('/dashboard/admin');
+      } else {
+        router.push('/dashboard');
+      }
+    } catch (err: any) {
+      let errorMessage = "Invalid email or password.";
+      setError(errorMessage);
       toast({
         title: 'Login Failed',
-        description: state.error,
+        description: errorMessage,
         variant: 'destructive',
       });
+    } finally {
+      setIsPending(false);
     }
-  }, [state, toast]);
+  };
 
   return (
     <div className="flex flex-col items-center space-y-6">
       <Logo />
       <Card className="w-full max-w-sm" asChild>
-        <form action={formAction}>
+        <form onSubmit={handleSubmit}>
         <CardHeader className="text-center">
           <CardTitle className="text-2xl font-headline">Sign In</CardTitle>
           <CardDescription>Enter your credentials to access your account</CardDescription>
@@ -47,16 +70,16 @@ export default function LoginPage() {
         <CardContent className="grid gap-4">
           <div className="grid gap-2">
             <Label htmlFor="email">Email</Label>
-            <Input id="email" type="email" name="email" placeholder="officer@example.com" required />
+            <Input id="email" type="email" name="email" placeholder="officer@example.com" required value={email} onChange={(e) => setEmail(e.target.value)} />
           </div>
           <div className="grid gap-2">
             <Label htmlFor="password">Password</Label>
-            <Input id="password" type="password" name="password" required />
+            <Input id="password" type="password" name="password" required value={password} onChange={(e) => setPassword(e.target.value)} />
           </div>
-          {state?.error && <p className="text-sm text-destructive">{state.error}</p>}
+          {error && <p className="text-sm text-destructive">{error}</p>}
         </CardContent>
         <CardFooter className="flex flex-col gap-4">
-          <SubmitButton />
+          <SubmitButton isPending={isPending} />
           <div className="text-center text-sm">
             Don&apos;t have an account?{' '}
             <Link href="/register" className="underline">
