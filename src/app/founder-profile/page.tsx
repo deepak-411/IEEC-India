@@ -15,7 +15,7 @@ export default function FounderProfilePage() {
     },
     {
       title: 'Contact',
-      content: "For inquiries, please contact:<br/>Deepak Kumar<br/>Founder & Chief Exam Cell Officer<br/>Indian Education Exam Cell (IEEC), India"
+      content: "For inquiries, please contact:<br/>Deepak Kumar<br/>Founder & Chief Exam Cell Officer<br/>Indian Education Exam Cell (IEEC), India<br/>Email: dk3624897@gmail.com<br/>Address: Pimpoli, Near Barvi Dam, Badlapur, Mumbai, Maharashtra"
     }
   ];
 
