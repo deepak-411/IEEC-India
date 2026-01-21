@@ -26,7 +26,7 @@ const AshokaChakra = ({ className }: { className?: string }) => (
 );
 
 
-export default function Home() {
+export default function WelcomePage() {
   return (
     <main className="relative min-h-screen w-full overflow-hidden">
       {/* Tricolor Background */}
@@ -49,12 +49,9 @@ export default function Home() {
                 Revolutionizing the Indian Examination System
             </p>
         </div>
-        <div className="mt-10 flex gap-4">
-          <Button asChild size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-black">
-             <Link href="/register">Register Organization</Link>
-          </Button>
-          <Button asChild size="lg" className="bg-white text-black hover:bg-white/90">
-             <Link href="/login">Login</Link>
+        <div className="mt-10">
+          <Button asChild size="lg" variant="outline" className="border-white text-white bg-transparent hover:bg-white hover:text-black text-lg px-10 py-6">
+             <Link href="/home">Enter</Link>
           </Button>
         </div>
       </div>
