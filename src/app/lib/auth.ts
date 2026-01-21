@@ -4,6 +4,7 @@ export type UserSession = {
   email: string;
   role: 'admin' | 'organization';
   name?: string;
+  organizationType?: 'school' | 'college' | 'university' | 'government_body';
 };
 
 export async function getSession(): Promise<UserSession | null> {

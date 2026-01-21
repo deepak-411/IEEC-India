@@ -3,7 +3,8 @@
 import { redirect } from 'next/navigation';
 import { cookies } from 'next/headers';
 import { z } from 'zod';
-import { createUser, getUser } from '@/app/lib/data';
+import { createUser, getUser, createPaperRequest } from '@/app/lib/data';
+import { getSession } from './lib/auth';
 
 const MAX_AGE = 60 * 60 * 24 * 30; // 30 days
 
@@ -39,7 +40,7 @@ export async function loginAction(prevState: any, formData: FormData) {
   
   // In a real app, you would compare hashed passwords.
   if (user && user.password && password === user.password) {
-     cookies().set('session', JSON.stringify({ email: user.email, role: 'organization', name: user.organizationName }), {
+     cookies().set('session', JSON.stringify({ email: user.email, role: 'organization', name: user.organizationName, organizationType: user.organizationType }), {
       httpOnly: true,
       maxAge: MAX_AGE,
       path: '/',
@@ -96,4 +97,44 @@ export async function registerAction(prevState: any, formData: FormData) {
 export async function logoutAction() {
     cookies().delete('session');
     redirect('/login');
+}
+
+
+const paperRequestSchema = z.object({
+  subject: z.string().min(1, 'Subject is required.'),
+  class: z.string().min(1, 'Class/Course is required.'),
+  marks: z.string().refine(val => !isNaN(parseInt(val, 10)) && parseInt(val, 10) > 0, { message: 'Marks must be a positive number.' }),
+  syllabus: z.string().min(10, 'Syllabus must be at least 10 characters.'),
+});
+
+export async function createPaperRequestAction(prevState: any, formData: FormData) {
+  const session = await getSession();
+  if (!session || session.role !== 'organization' || !session.name || !session.organizationType) {
+    return { error: 'Authentication required.' };
+  }
+
+  const validation = paperRequestSchema.safeParse(Object.fromEntries(formData.entries()));
+
+  if (!validation.success) {
+    const errorMessages = validation.error.issues.map(issue => issue.message).join(', ');
+    return { error: errorMessages };
+  }
+
+  const { subject, class: className, marks, syllabus } = validation.data;
+
+  try {
+    await createPaperRequest({
+      id: Date.now().toString(),
+      organizationName: session.name,
+      organizationType: session.organizationType,
+      subject,
+      class: className,
+      marks: parseInt(marks, 10),
+      syllabus,
+    });
+  } catch (e) {
+    return { error: 'Failed to create paper request.' };
+  }
+
+  return { success: true, error: null };
 }

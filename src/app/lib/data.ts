@@ -61,6 +61,10 @@ export async function getPaperRequests(): Promise<PaperRequest[]> {
     return Promise.resolve(paperRequests);
 }
 
+export async function getPaperRequestsByOrg(organizationName: string): Promise<PaperRequest[]> {
+    return Promise.resolve(paperRequests.filter(req => req.organizationName === organizationName));
+}
+
 export async function createPaperRequest(request: PaperRequest): Promise<PaperRequest> {
     paperRequests.push(request);
     return Promise.resolve(request);
