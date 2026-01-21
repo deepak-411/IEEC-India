@@ -38,7 +38,8 @@ export default function LoginPage() {
   return (
     <div className="flex flex-col items-center space-y-6">
       <Logo />
-      <Card as="form" action={formAction} className="w-full max-w-sm">
+      <Card className="w-full max-w-sm" asChild>
+        <form action={formAction}>
         <CardHeader className="text-center">
           <CardTitle className="text-2xl font-headline">Sign In</CardTitle>
           <CardDescription>Enter your credentials to access your account</CardDescription>
@@ -63,6 +64,7 @@ export default function LoginPage() {
             </Link>
           </div>
         </CardFooter>
+        </form>
       </Card>
     </div>
   );

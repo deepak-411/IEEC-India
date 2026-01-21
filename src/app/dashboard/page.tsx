@@ -52,7 +52,8 @@ export default function OrganizationDashboard() {
                 <p className="text-muted-foreground">Request and manage your question papers.</p>
             </div>
 
-            <Card as="form" onSubmit={handleSubmit}>
+            <Card asChild>
+                <form onSubmit={handleSubmit}>
                 <CardHeader>
                     <CardTitle>Request a New Question Paper</CardTitle>
                     <CardDescription>Fill out the details below to request a paper. The Chief Exam Cell Officer will generate it for you.</CardDescription>
@@ -88,6 +89,7 @@ export default function OrganizationDashboard() {
                         {isPending ? 'Submitting...' : 'Submit Request'}
                     </Button>
                 </CardContent>
+                </form>
             </Card>
 
              <Card>
