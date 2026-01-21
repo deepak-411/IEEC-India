@@ -14,15 +14,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Logo } from '@/components/logo';
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-} from '@/components/ui/alert-dialog';
+
 
 function SubmitButton({ isPending }: { isPending: boolean }) {
   return (
@@ -30,6 +22,44 @@ function SubmitButton({ isPending }: { isPending: boolean }) {
       {isPending ? 'Registering...' : 'Create an account'}
     </Button>
   );
+}
+
+function FirebaseFixInstructions({ projectId }: { projectId: string }) {
+    return (
+        <Card className="w-full max-w-lg border-destructive">
+            <CardHeader>
+                <CardTitle className="text-destructive">Action Required: Enable Sign-in Method</CardTitle>
+                <CardDescription>
+                    Your app cannot create accounts because a required setting is disabled in your Firebase project.
+                </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4 text-sm text-foreground">
+                 <p className="font-semibold">To fix this, you must enable the "Email/Password" sign-in provider.</p>
+                <ol className="list-decimal list-inside space-y-3 bg-muted/50 p-4 rounded-lg">
+                  <li>
+                    Open the{" "}
+                    <a href="https://console.firebase.google.com/" target="_blank" rel="noopener noreferrer" className="underline text-primary font-medium">
+                      Firebase Console
+                    </a>
+                    .
+                  </li>
+                  <li>
+                    Select your project:{" "}
+                    <strong className="text-primary">{projectId}</strong>
+                  </li>
+                  <li>
+                    In the left menu, navigate to: <br/><strong>Build &gt; Authentication</strong>.
+                  </li>
+                  <li>Click the <strong>Sign-in method</strong> tab.</li>
+                  <li>
+                    Find <strong>Email/Password</strong> in the list of providers.
+                  </li>
+                  <li>Click the pencil icon, toggle it to <strong>Enabled</strong>, and click <strong>Save</strong>.</li>
+                </ol>
+                <p>After enabling it, please <a href="/register" className="underline font-medium">refresh this page</a> and try again.</p>
+            </CardContent>
+        </Card>
+    )
 }
 
 export default function RegisterPage() {
@@ -42,7 +72,7 @@ export default function RegisterPage() {
   const [confirmPassword, setConfirmPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [isPending, setIsPending] = useState(false);
-  const [showApiErrorDialog, setShowApiErrorDialog] = useState(false);
+  const [showFixInstructions, setShowFixInstructions] = useState(false);
   
   const router = useRouter();
   const { toast } = useToast();
@@ -88,7 +118,7 @@ export default function RegisterPage() {
     } catch (err: any) {
       const specialErrorCode = 'auth/requests-to-this-api-identitytoolkit-method-google.cloud.identitytoolkit.v1.authenticationservice.signinwithpassword-are-blocked';
       if (err.code === specialErrorCode) {
-          setShowApiErrorDialog(true);
+          setShowFixInstructions(true);
       } else {
         let errorMessage = 'Failed to create account.';
         switch (err.code) {
@@ -118,35 +148,11 @@ export default function RegisterPage() {
   };
 
   return (
-    <>
-      <AlertDialog open={showApiErrorDialog} onOpenChange={setShowApiErrorDialog}>
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle>Action Required in Firebase Console</AlertDialogTitle>
-            <AlertDialogDescription>
-               <div className="space-y-4 pt-4 text-sm text-foreground">
-                <p>Your app's code is working, but a security setting in your Firebase project is blocking registrations.</p>
-                <p className="font-semibold">To fix this, you must enable the "Email/Password" sign-in provider.</p>
-                <ol className="list-decimal list-inside space-y-2 bg-muted/50 p-4 rounded-lg">
-                  <li>Go to the <a href="https://console.firebase.google.com/" target="_blank" rel="noopener noreferrer" className="underline text-primary font-medium">Firebase Console</a>.</li>
-                  <li>Select your project: <strong className="text-primary">dev-project-70535</strong>.</li>
-                  <li>In the left menu, navigate to: <br/><strong>Build &gt; Authentication</strong>.</li>
-                  <li>Click the <strong>Sign-in method</strong> tab.</li>
-                  <li>Find <strong>Email/Password</strong> in the list, click it, then toggle it to <strong>Enabled</strong>.</li>
-                  <li>Click <strong>Save</strong>.</li>
-                </ol>
-                <p>Once you've done this, close this pop-up and try registering again.</p>
-              </div>
-            </AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogAction onClick={() => setShowApiErrorDialog(false)}>Close</AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
-
-      <div className="flex flex-col items-center space-y-6">
-        <Logo />
+    <div className="flex flex-col items-center space-y-6">
+      <Logo />
+      {showFixInstructions ? (
+        <FirebaseFixInstructions projectId="dev-project-70535" />
+      ) : (
         <Card className="w-full max-w-sm" asChild>
           <form onSubmit={handleSubmit}>
           <CardHeader className="text-center">
@@ -197,7 +203,7 @@ export default function RegisterPage() {
           </CardFooter>
           </form>
         </Card>
-      </div>
-    </>
+      )}
+    </div>
   );
 }
