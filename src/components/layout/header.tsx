@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 export function Header() {
     const navItems = [
         { name: 'Home', href: '/' },
-        { name: 'Founder Profile', href: '/founder' },
+        { name: 'About Us', href: '/founder' },
     ];
 
     return (

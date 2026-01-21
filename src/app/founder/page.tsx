@@ -5,29 +5,29 @@ import { Badge } from '@/components/ui/badge';
 import { Header } from '@/components/layout/header';
 import { Footer } from '@/components/layout/footer';
 
-export default function FounderProfilePage() {
+export default function AboutUsPage() {
   const founderImage = PlaceHolderImages.find(p => p.id === 'founder-photo');
 
   const sections = [
     {
-      title: 'Brief Professional Summary',
-      content: 'Deepak Kumar is a Software Engineer and Examination Systems Specialist with over four years of professional and research experience in software development, artificial intelligence, and automated assessment systems. He is the Founder and Chief Exam Cell Officer of Indian Education Exam Cell (IEEC), India, an examination technology platform designed for structured, syllabus-based, and standardized question paper generation for academic and government examinations. His professional background combines technical expertise, experience in high-security environments, and direct exposure to national-level competitive examinations, making him suitably qualified to lead an examination-oriented technology organization.'
+      title: 'Our Mission: Fortifying Examination Integrity',
+      content: "The Indian Education Examination Cell (IEEC) was founded with a singular, critical mission: to eliminate the vulnerabilities that plague India's examination systems. We are committed to providing a technologically fortified framework that restores trust, ensures fairness, and upholds the integrity of every academic and competitive assessment."
     },
     {
-      title: 'Educational Qualifications',
-      content: 'Bachelor of Technology (B.Tech) in Computer Science & Engineering from Maharishi Markandeshwar (Deemed to be University), Haryana.'
+      title: 'The Challenge: A System Under Threat',
+      content: "In today's high-stakes environment, news of paper leaks, malpractice, and manual errors has become distressingly common. These failures not only jeopardize the futures of millions of students but also erode public trust in our educational and government institutions. Manual paper-setting is slow, prone to cognitive bias, and creates unacceptable security risks, demanding an immediate and intelligent technological intervention."
     },
     {
-      title: 'Founder’s Role at IEEC',
-      content: 'As Chief Exam Cell Officer, Deepak Kumar holds sole authorization for final question paper generation and supervises all registered organizations. He ensures authority-wise, syllabus-driven paper design with marks-based structuring in government-style formats, while maintaining a centralized national exam cell dashboard and controlling exam confidentiality and quality assurance.'
+      title: 'Our Solution: The IEEC Platform',
+      content: "IEEC is a comprehensive, AI-driven examination platform designed for the digital age. Our software provides two core solutions: an AI-Powered Offline Paper Generator that instantly creates multiple, unique, and non-repeating question paper sets in official government formats; and a Secure Online Examination Portal for conducting fully proctored, cheat-proof online tests. The entire system is managed and controlled by the Chief Exam Cell Officer (CECO) to ensure centralized authority and quality."
     },
     {
-      title: 'Examination Technology Philosophy',
-      content: "The IEEC platform, under Deepak’s leadership, is built on Bloom’s Taxonomy-based cognitive balance, automated syllabus mapping, and institution-specific exam generation. This ensures valid, reliable, and standardized assessments for schools, colleges, and government bodies."
+        title: 'Core Principles: The Philosophy of Our Technology',
+        content: "Our platform is built on a foundation of proven pedagogical and technological principles. We leverage AI grounded in Bloom's Taxonomy to ensure every question paper has a balanced cognitive load, testing everything from recall to creation. Our system automates syllabus mapping, enforces standardized formatting, and guarantees that every exam is a valid, reliable, and fair measure of knowledge."
     },
     {
-      title: 'Vision Behind IEEC',
-      content: 'IEEC was founded to eliminate manual paper setting errors, repetition and leakage risks, cognitive imbalance in exams, and non-uniform standards, replacing them with AI-driven, government-format structured papers for immediate, reliable, and fair assessments.'
+      title: 'About the Founder',
+      content: "IEEC was founded by Deepak Kumar, a Software Engineer and Examination Systems Specialist. His vision was to create a solution that replaces outdated manual processes with an immediate, reliable, and incorruptible system. As the Chief Exam Cell Officer (CECO), he brings his expertise in software, AI, and high-security environments to oversee all operations, ensuring the platform meets the highest standards of confidentiality and quality assurance."
     }
   ];
 
@@ -54,6 +54,9 @@ export default function FounderProfilePage() {
                 <Badge variant="outline" className="mt-2">IEEC, India</Badge>
               </div>
               <div className="md:w-2/3 p-8">
+                 <div className="mb-8">
+                    <h1 className="text-3xl font-bold font-headline text-primary">About the Indian Education Examination Cell</h1>
+                </div>
                 {sections.map((section, index) => (
                   <div key={index} className="mb-6">
                     <h2 className="text-xl font-semibold mb-2 font-headline text-primary">{section.title}</h2>
@@ -62,7 +65,7 @@ export default function FounderProfilePage() {
                 ))}
                  <div className="mb-6">
                     <h2 className="text-xl font-semibold mb-2 font-headline text-primary">Contact</h2>
-                    <p className="text-muted-foreground leading-relaxed">Deepak Kumar<br/>Founder & Chief Exam Cell Officer<br/>Indian Education Exam Cell (IEEC), India</p>
+                    <p className="text-muted-foreground leading-relaxed">For inquiries, please contact:<br/>Deepak Kumar<br/>Founder & Chief Exam Cell Officer<br/>Indian Education Exam Cell (IEEC), India</p>
                  </div>
               </div>
             </div>
