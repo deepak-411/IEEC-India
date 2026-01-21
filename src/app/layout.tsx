@@ -3,8 +3,8 @@ import { Toaster } from '@/components/ui/toaster';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'ExamZenith - AI-Powered Examination Platform',
-  description: 'A secure, AI-driven platform for generating and conducting educational and government examinations.',
+  title: 'Indian Education Examination Cell, India',
+  description: 'Official portal for the Indian Education Examination Cell. A secure, AI-driven platform for generating and conducting educational and government examinations.',
 };
 
 export default function RootLayout({

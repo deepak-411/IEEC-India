@@ -8,39 +8,39 @@
     },
     {
       "id": "logo",
-      "description": "The official logo for ExamZenith",
+      "description": "The official logo for IEEC",
       "imageUrl": "https://media.licdn.com/dms/image/v2/D5603AQEBAgDKWL3frA/profile-displayphoto-scale_400_400/B56Zve4k7.JUAs-/0/1768970932824?e=1770854400&v=beta&t=q2fhWhCiZcs1oTQOPbjsb1Pz-QDzzk_nioZuqZlLC7E",
       "imageHint": "company logo"
     },
     {
       "id": "carousel-1",
-      "description": "A blackboard filled with complex mathematical equations.",
-      "imageUrl": "https://images.unsplash.com/photo-1509228627-63e46ea50a75?q=80&w=2070&auto=format&fit=crop",
-      "imageHint": "blackboard equations"
+      "description": "The Parliament of India building on a clear day.",
+      "imageUrl": "https://images.unsplash.com/photo-1628793393574-e4e67839f9a2?q=80&w=2070&auto=format&fit=crop",
+      "imageHint": "government building"
     },
     {
       "id": "carousel-2",
-      "description": "A student writing diligently during an exam in a well-lit hall.",
-      "imageUrl": "https://images.unsplash.com/photo-1543269865-cbf427effbad?q=80&w=2070&auto=format&fit=crop",
-      "imageHint": "student exam"
+      "description": "A large, formal examination hall with students taking a test.",
+      "imageUrl": "https://images.unsplash.com/photo-1580582932707-5207e3abb328?q=80&w=2070&auto=format&fit=crop",
+      "imageHint": "examination hall"
     },
     {
       "id": "carousel-3",
-      "description": "A close-up of a person's hand writing answers on an exam paper.",
-      "imageUrl": "https://images.unsplash.com/photo-1456743625079-86a97ff8bc82?q=80&w=2070&auto=format&fit=crop",
-      "imageHint": "writing test"
+      "description": "The Ashoka Lion Capital, the national emblem of India.",
+      "imageUrl": "https://images.unsplash.com/photo-1632725837325-f099bee334a4?q=80&w=2070&auto=format&fit=crop",
+      "imageHint": "national emblem"
     },
     {
       "id": "carousel-4",
-      "description": "An empty university lecture hall, ready for an exam.",
-      "imageUrl": "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?q=80&w=2070&auto=format&fit=crop",
-      "imageHint": "lecture hall"
+      "description": "The Supreme Court of India building.",
+      "imageUrl": "https://images.unsplash.com/photo-1588372313629-188825f32b8a?q=80&w=1932&auto=format&fit=crop",
+      "imageHint": "court building"
     },
     {
       "id": "carousel-5",
-      "description": "A stack of textbooks on a wooden desk.",
-      "imageUrl": "https://images.unsplash.com/photo-1491841550275-5b462bf985ca?q=80&w=2070&auto=format&fit=crop",
-      "imageHint": "textbooks desk"
+      "description": "University students sitting in a classroom, listening to a lecture.",
+      "imageUrl": "https://images.unsplash.com/photo-1577896851231-70f144b59b44?q=80&w=2070&auto=format&fit=crop",
+      "imageHint": "students classroom"
     }
   ]
 }

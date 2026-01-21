@@ -47,7 +47,6 @@ export default function FounderProfilePage() {
                     height={200}
                     className="rounded-full object-cover border-4 border-primary/20 shadow-lg"
                     data-ai-hint={founderImage.imageHint}
-                    unoptimized
                   />
                 )}
                 <h1 className="mt-4 text-2xl font-bold text-center font-headline">Deepak Kumar</h1>

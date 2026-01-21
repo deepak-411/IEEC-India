@@ -3,7 +3,7 @@ import { Footer } from '@/components/layout/footer';
 import { HeroCarousel } from './hero-carousel';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
-import { CheckCircle2, ShieldCheck, Zap } from 'lucide-react';
+import { ShieldCheck, Zap } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 
@@ -49,10 +49,10 @@ export default function Home() {
             <div className="grid md:grid-cols-2 gap-8 items-center">
                 <div className="space-y-4">
                     <h1 className="text-4xl md:text-5xl font-bold font-headline leading-tight">
-                        A New Era of Examination Integrity
+                        Indian Education Examination Cell
                     </h1>
                     <p className="text-lg text-muted-foreground">
-                        ExamZenith provides a government-grade framework to securely generate and conduct examinations, eliminating paper leaks and ensuring fair, standardized assessments for all.
+                        A government-grade framework to securely generate and conduct examinations, eliminating paper leaks and ensuring fair, standardized assessments for all.
                     </p>
                     <div className="flex gap-4">
                          <Button asChild size="lg">

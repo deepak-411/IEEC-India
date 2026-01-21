@@ -42,7 +42,6 @@ export function HeroCarousel() {
                     fill
                     className="object-cover"
                     data-ai-hint={image.imageHint}
-                    unoptimized
                   />
                 </CardContent>
               </Card>

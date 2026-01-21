@@ -14,14 +14,13 @@ export function Logo() {
           width={40}
           height={40}
           className="rounded-full"
-          unoptimized
           data-ai-hint={logoImage.imageHint}
         />
       ) : (
         <div className="w-10 h-10 bg-primary rounded-full" />
       )}
       <span className="hidden sm:inline-block font-bold text-lg font-headline">
-        ExamZenith
+        IEEC
       </span>
     </Link>
   );
