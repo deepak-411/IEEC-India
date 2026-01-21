@@ -24,7 +24,7 @@ export default function FounderProfilePage() {
       <Header />
       <main className="flex-1">
         <div className="container mx-auto max-w-4xl py-12 px-4">
-          <Card className="overflow-hidden">
+          <Card>
             <div className="md:flex">
               <div className="md:w-1/3 bg-muted/30 p-8 flex flex-col items-center justify-center">
                 {founderImage && (
