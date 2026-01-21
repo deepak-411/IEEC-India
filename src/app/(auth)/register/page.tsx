@@ -47,6 +47,11 @@ export default function RegisterPage() {
         setError("Please select an organization type.");
         return;
     }
+    if (email.toLowerCase() === 'dk3624897@gmail.com') {
+      setError("This email is reserved for the administrator and cannot be used for registration.");
+      return;
+    }
+
 
     setIsPending(true);
     try {
@@ -66,12 +71,20 @@ export default function RegisterPage() {
       });
       router.push('/login');
     } catch (err: any) {
-      const errorCode = err.code;
       let errorMessage = 'Failed to create account.';
-      if (errorCode === 'auth/email-already-in-use') {
-        errorMessage = 'An account with this email already exists.';
-      } else if (errorCode === 'auth/weak-password') {
-        errorMessage = 'The password is too weak. Please use at least 6 characters.';
+      switch (err.code) {
+        case 'auth/email-already-in-use':
+          errorMessage = 'An account with this email already exists.';
+          break;
+        case 'auth/weak-password':
+          errorMessage = 'The password is too weak. Please use at least 6 characters.';
+          break;
+        case 'auth/api-key-not-valid':
+          errorMessage = 'Firebase API Key is not valid. Please check your project configuration.';
+          break;
+        default:
+          errorMessage = err.message || 'An unexpected error occurred during registration.';
+          break;
       }
       setError(errorMessage);
       toast({

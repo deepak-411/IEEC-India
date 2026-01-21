@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { signInWithEmailAndPassword, createUserWithEmailAndPassword } from 'firebase/auth';
+import { signInWithEmailAndPassword } from 'firebase/auth';
 import { auth } from '@/firebase';
 
 import { Button } from '@/components/ui/button';
@@ -13,10 +13,10 @@ import { Label } from '@/components/ui/label';
 import { Logo } from '@/components/logo';
 import { useToast } from '@/hooks/use-toast';
 
-function SubmitButton({ isPending }: { isPending: boolean }) {
+function SubmitButton({ isPending, text }: { isPending: boolean, text: string }) {
   return (
     <Button type="submit" className="w-full" disabled={isPending}>
-      {isPending ? 'Signing In...' : 'Sign In'}
+      {isPending ? `${text}...` : text}
     </Button>
   );
 }
@@ -30,6 +30,34 @@ export default function LoginPage() {
   const router = useRouter();
   const { toast } = useToast();
 
+  const handleAuthError = (error: any, context: 'Admin' | 'Organization') => {
+      let errorMessage = `Invalid credentials. Please check your email and password.`;
+      
+      switch (error.code) {
+          case 'auth/user-not-found':
+          case 'auth/invalid-credential':
+              errorMessage = `No account found with this email. Please check for typos or register.`;
+              if (context === 'Admin') errorMessage = 'Admin account does not exist.';
+              break;
+          case 'auth/wrong-password':
+              errorMessage = `The password you entered is incorrect. Please try again.`;
+              break;
+          case 'auth/api-key-not-valid':
+              errorMessage = 'Firebase API Key is not valid. Please check your project configuration.';
+              break;
+          default:
+              errorMessage = error.message || `An unexpected error occurred during login.`;
+              break;
+      }
+      
+      setError(errorMessage);
+      toast({
+        title: `${context} Login Failed`,
+        description: errorMessage,
+        variant: 'destructive',
+      });
+  };
+
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setError(null);
@@ -37,62 +65,15 @@ export default function LoginPage() {
 
     const isAdminLogin = email.toLowerCase() === 'dk3624897@gmail.com';
 
-    // Handle Admin Login separately for clarity
-    if (isAdminLogin) {
-      if (password !== 'IEEC2026') {
-        const adminError = "The password for the CECO account is incorrect.";
-        setError(adminError);
-        toast({ title: 'Admin Login Failed', description: adminError, variant: 'destructive' });
-        setIsPending(false);
-        return;
-      }
-
-      try {
-        // First, try to create the account. This handles the first-time login scenario.
-        await createUserWithEmailAndPassword(auth, email, password);
-        router.push('/dashboard/admin'); // Creation also signs the user in.
-      } catch (error: any) {
-        // If creation fails because the user already exists, then try to sign them in.
-        if (error.code === 'auth/email-already-in-use') {
-          try {
-            await signInWithEmailAndPassword(auth, email, password);
-            router.push('/dashboard/admin');
-          } catch (signInError: any) {
-            // If sign-in fails at this point, it's because the password was wrong for the existing account.
-            const passError = "The CECO account exists, but the password provided was incorrect.";
-            setError(passError);
-            toast({ title: 'Admin Login Failed', description: passError, variant: 'destructive' });
-          }
-        } else {
-          // Another error occurred during the initial creation attempt.
-          const creationError = error.message || "An unexpected error occurred while setting up the admin account.";
-          setError(creationError);
-          toast({ title: 'Admin Setup Failed', description: creationError, variant: 'destructive' });
-        }
-      } finally {
-        setIsPending(false);
-      }
-      return; // End execution for admin
-    }
-
-
-    // Handle Regular Organization Login
     try {
       await signInWithEmailAndPassword(auth, email, password);
-      router.push('/dashboard');
-    } catch (error: any) {
-      let errorMessage = "Invalid credentials. Please check your email and password.";
-      if (error.code === 'auth/user-not-found' || error.code === 'auth/invalid-credential') {
-        errorMessage = "No account found with this email. Please register first, or check for typos.";
-      } else if (error.code === 'auth/wrong-password') {
-        errorMessage = "The password you entered is incorrect. Please try again.";
+      if (isAdminLogin) {
+        router.push('/dashboard/admin');
+      } else {
+        router.push('/dashboard');
       }
-      setError(errorMessage);
-      toast({
-        title: 'Login Failed',
-        description: errorMessage,
-        variant: 'destructive',
-      });
+    } catch (error: any) {
+        handleAuthError(error, isAdminLogin ? 'Admin' : 'Organization');
     } finally {
       setIsPending(false);
     }
@@ -119,7 +100,7 @@ export default function LoginPage() {
           {error && <p className="text-sm text-destructive">{error}</p>}
         </CardContent>
         <CardFooter className="flex flex-col gap-4">
-          <SubmitButton isPending={isPending} />
+          <SubmitButton isPending={isPending} text="Sign In" />
           <div className="text-center text-sm">
             Don&apos;t have an account?{' '}
             <Link href="/register" className="underline">
