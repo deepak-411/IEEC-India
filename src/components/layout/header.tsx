@@ -6,6 +6,7 @@ export function Header() {
     const navItems = [
         { name: 'Home', href: '/' },
         { name: 'About Us', href: '/founder' },
+        { name: 'Founder', href: '/founder-profile' },
     ];
 
     return (

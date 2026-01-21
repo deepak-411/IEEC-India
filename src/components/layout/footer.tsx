@@ -25,6 +25,7 @@ export function Footer() {
               <h3 className="font-semibold mb-2">Company</h3>
               <ul className="space-y-2 text-sm">
                 <li><Link href="/founder" className="text-muted-foreground hover:text-primary">About Us</Link></li>
+                <li><Link href="/founder-profile" className="text-muted-foreground hover:text-primary">Founder</Link></li>
               </ul>
             </div>
             <div>
