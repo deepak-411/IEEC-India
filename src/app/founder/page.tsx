@@ -17,6 +17,21 @@ const problemPoints = [
   },
 ];
 
+const foundationPoints = [
+    {
+        title: "Our Aim",
+        description: "To develop a secure, transparent, and efficient examination system that restores faith in the integrity of academic and government assessments across India."
+    },
+    {
+        title: "Our Mission",
+        description: "To eliminate paper leaks, cheating, and manual errors by leveraging AI-powered question paper generation and a secure, end-to-end digital examination platform."
+    },
+    {
+        title: "Our Vision",
+        description: "To become the national standard for examination conduct, where every deserving candidate's future is determined by merit, not by systemic flaws."
+    }
+]
+
 export default function AboutUsPage() {
   return (
     <div className="flex min-h-screen flex-col bg-background">
@@ -54,6 +69,27 @@ export default function AboutUsPage() {
                     ))}
                 </div>
              </div>
+        </section>
+
+        {/* Mission, Vision Section */}
+        <section className="bg-muted/30 py-12 md:py-20">
+            <div className="container mx-auto px-4">
+                 <div className="text-center mb-12">
+                     <h2 className="text-3xl font-bold font-headline">Our Foundation</h2>
+                 </div>
+                 <div className="grid md:grid-cols-3 gap-8 text-center">
+                     {foundationPoints.map((item, index) => (
+                         <Card key={index}>
+                            <CardHeader>
+                                <CardTitle className="font-headline text-xl text-primary/80">{item.title}</CardTitle>
+                            </CardHeader>
+                            <CardContent>
+                                <p className="text-muted-foreground">{item.description}</p>
+                            </CardContent>
+                         </Card>
+                     ))}
+                 </div>
+            </div>
         </section>
       </main>
       <Footer />
