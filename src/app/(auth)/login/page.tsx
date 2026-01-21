@@ -48,34 +48,26 @@ export default function LoginPage() {
       }
 
       try {
-        // Try to sign in first
-        await signInWithEmailAndPassword(auth, email, password);
-        router.push('/dashboard/admin');
-      } catch (signInError: any) {
-        // If sign-in fails because the user doesn't exist, create it
-        if (signInError.code === 'auth/user-not-found' || signInError.code === 'auth/invalid-credential') {
+        // First, try to create the account. This handles the first-time login scenario.
+        await createUserWithEmailAndPassword(auth, email, password);
+        router.push('/dashboard/admin'); // Creation also signs the user in.
+      } catch (error: any) {
+        // If creation fails because the user already exists, then try to sign them in.
+        if (error.code === 'auth/email-already-in-use') {
           try {
-            await createUserWithEmailAndPassword(auth, email, password);
-            // Successful creation also signs the user in
+            await signInWithEmailAndPassword(auth, email, password);
             router.push('/dashboard/admin');
-          } catch (createError: any) {
-            // If creation fails because the email is already in use, it means user exists but the password was incorrect during the initial signIn.
-            if (createError.code === 'auth/email-already-in-use') {
-                 const passError = "The CECO account exists, but the password provided was incorrect.";
-                 setError(passError);
-                 toast({ title: 'Admin Login Failed', description: passError, variant: 'destructive' });
-            } else {
-                // Another error during creation
-                const creationError = "An unexpected error occurred while setting up the admin account.";
-                setError(creationError);
-                toast({ title: 'Admin Setup Failed', description: creationError, variant: 'destructive' });
-            }
+          } catch (signInError: any) {
+            // If sign-in fails at this point, it's because the password was wrong for the existing account.
+            const passError = "The CECO account exists, but the password provided was incorrect.";
+            setError(passError);
+            toast({ title: 'Admin Login Failed', description: passError, variant: 'destructive' });
           }
         } else {
-            // Other sign-in error for admin (e.g. network issue)
-            const genericAdminError = "An unexpected error occurred during admin sign-in.";
-            setError(genericAdminError);
-            toast({ title: 'Admin Login Failed', description: genericAdminError, variant: 'destructive' });
+          // Another error occurred during the initial creation attempt.
+          const creationError = error.message || "An unexpected error occurred while setting up the admin account.";
+          setError(creationError);
+          toast({ title: 'Admin Setup Failed', description: creationError, variant: 'destructive' });
         }
       } finally {
         setIsPending(false);
@@ -90,9 +82,9 @@ export default function LoginPage() {
       router.push('/dashboard');
     } catch (error: any) {
       let errorMessage = "Invalid credentials. Please check your email and password.";
-      if (error.code === 'auth/user-not-found') {
-        errorMessage = "No account found with this email. Please register first.";
-      } else if (error.code === 'auth/wrong-password' || error.code === 'auth/invalid-credential') {
+      if (error.code === 'auth/user-not-found' || error.code === 'auth/invalid-credential') {
+        errorMessage = "No account found with this email. Please register first, or check for typos.";
+      } else if (error.code === 'auth/wrong-password') {
         errorMessage = "The password you entered is incorrect. Please try again.";
       }
       setError(errorMessage);
