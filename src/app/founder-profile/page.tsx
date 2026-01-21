@@ -18,7 +18,7 @@ export default function FounderProfilePage() {
             {/* Left Column */}
             <div className="md:col-span-1 space-y-8">
               {/* Founder Card */}
-              <Card className="overflow-hidden text-center bg-background">
+              <Card className="text-center bg-background">
                 <CardContent className="p-8">
                   {founderImage && (
                     <Image
