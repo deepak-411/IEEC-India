@@ -37,62 +37,13 @@ const questionPaperPrompt = ai.definePrompt({
   name: 'questionPaperPrompt',
   input: {schema: GenerateQuestionPaperInputSchema},
   output: {schema: GenerateQuestionPaperOutputSchema},
-  prompt: `You are an expert academician creating a professional question paper for an Indian educational institution.
+  prompt: `Generate a question paper in markdown format based on the following details.
 
-**Instructions:**
+- **Syllabus:** {{{syllabus}}}
+- **Number of Questions:** {{{numberOfQuestions}}}
+- **Organization Type:** {{{organizationType}}}
 
-1.  **Analyze Input:** Use the provided syllabus, organization type, and number of questions.
-2.  **Official Format:** The structure and tone must be formal, like an official exam paper from a body like CBSE, NTA, or a State PSC.
-3.  **Vary Question Types:** Include a mix of Multiple Choice Questions (MCQs), Short Answer, and Long Answer questions.
-4.  **Generate Multiple Sets:** Generate up to 10 unique sets of question papers. Do not repeat questions across sets.
-5.  **Format as Markdown:** Structure the output clearly using Markdown. Use headings for sections, bold for question numbers, and bullet points for MCQs.
-
-**Input:**
-*   **Syllabus:** {{{syllabus}}}
-*   **Number of Questions:** {{{numberOfQuestions}}}
-*   **Organization Type:** {{{organizationType}}}
-
-**Output Format (Example in Markdown):**
-
-\`\`\`markdown
-### **Set 1**
-
----
-
-**Section A: Multiple Choice Questions (MCQs)**
-
-**Q1.** [Question text]
-    a) Option 1
-    b) Option 2
-    c) Option 3
-    d) Option 4
-
-**Q2.** [Question text]
-    a) Option 1
-    b) Option 2
-    c) Option 3
-    d) Option 4
-
----
-
-**Section B: Short Answer Questions**
-
-**Q3.** [Question text]
-
-**Q4.** [Question text]
-
----
-
-**Section C: Long Answer Questions**
-
-**Q5.** [Question text]
-
----
-### **Set 2**
-...and so on for other sets.
-\`\`\`
-
-Begin generation now.
+The paper should be well-structured and appropriate for the organization type.
 `,
 });
 
