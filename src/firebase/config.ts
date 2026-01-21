@@ -3,10 +3,10 @@
 // Firebase project configuration. You can find these in your
 // Firebase project settings.
 export const firebaseConfig = {
-      apiKey: "YOUR_API_KEY_HERE",
-      authDomain: "YOUR_AUTH_DOMAIN_HERE",
-      projectId: "YOUR_PROJECT_ID_HERE",
-      storageBucket: "YOUR_STORAGE_BUCKET_HERE",
-      messagingSenderId: "YOUR_MESSAGING_SENDER_ID_HERE",
-      appId: "YOUR_APP_ID_HERE",
+      apiKey: "AIzaSyCujZj85Z1YEIJTRb8kVeMwQmM6nZ5-uVg",
+      authDomain: "dev-project-70535.firebaseapp.com",
+      projectId: "dev-project-70535",
+      storageBucket: "dev-project-70535.appspot.com",
+      messagingSenderId: "779776997435",
+      appId: "1:779776997435:web:e33d439b56f244249a5894",
     };
