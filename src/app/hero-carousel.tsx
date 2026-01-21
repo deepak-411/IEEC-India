@@ -26,22 +26,26 @@ export function HeroCarousel() {
   return (
     <Carousel
       plugins={[plugin.current]}
-      className="w-full overflow-hidden rounded-lg shadow-lg"
+      className="w-full"
       onMouseEnter={plugin.current.stop}
       onMouseLeave={plugin.current.reset}
     >
       <CarouselContent>
         {carouselImages.map((image) => (
           <CarouselItem key={image.id}>
-            <div className="relative aspect-video">
-              <Image
-                src={image.imageUrl}
-                alt={image.description}
-                fill
-                className="object-cover"
-                data-ai-hint={image.imageHint}
-                priority={image.id === 'carousel-1'}
-              />
+            <div className="p-1">
+                <Card className="overflow-hidden shadow-lg">
+                    <CardContent className="relative aspect-video p-0">
+                      <Image
+                        src={image.imageUrl}
+                        alt={image.description}
+                        fill
+                        className="object-cover"
+                        data-ai-hint={image.imageHint}
+                        priority={image.id === 'carousel-1'}
+                      />
+                    </CardContent>
+                </Card>
             </div>
           </CarouselItem>
         ))}
