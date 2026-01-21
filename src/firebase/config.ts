@@ -3,7 +3,7 @@
 // Firebase project configuration. You can find these in your
 // Firebase project settings.
 export const firebaseConfig = {
-      apiKey: "AIzaSyCujZj85Z1YEIJTRb8kVeMwQmM6nZ5-uVg",
+      apiKey: "AIzaSyAcF_EYkzNQR2fNQjx7it8L-k0yz4KtevY",
       authDomain: "dev-project-70535.firebaseapp.com",
       projectId: "dev-project-70535",
       storageBucket: "dev-project-70535.appspot.com",
