@@ -1,0 +1,65 @@
+// This file acts as a mock database for the prototype.
+// In a real application, this would be replaced with a proper database like Firestore, Prisma, etc.
+
+type User = {
+  id: string;
+  organizationName: string;
+  organizationType: 'school' | 'college' | 'university' | 'government_body';
+  email: string;
+  password?: string; // Should be hashed in a real app
+};
+
+export type PaperRequest = {
+    id: string;
+    organizationName: string;
+    organizationType: 'school' | 'college' | 'university' | 'government_body';
+    subject: string;
+    class: string;
+    marks: number;
+    syllabus: string;
+};
+
+let users: User[] = [
+    {
+        id: '1',
+        organizationName: 'Chief Exam Cell',
+        organizationType: 'government_body',
+        email: 'dk3624897@gmail.com',
+        password: 'IEEC2026',
+    }
+];
+let paperRequests: PaperRequest[] = [
+    {
+        id: 'req1',
+        organizationName: 'Kendriya Vidyalaya',
+        organizationType: 'school',
+        subject: 'Mathematics',
+        class: '10th Standard',
+        marks: 80,
+        syllabus: 'Topics include: Real Numbers, Polynomials, Pair of Linear Equations in Two Variables, Quadratic Equations, Arithmetic Progressions, Triangles, Coordinate Geometry, Introduction to Trigonometry, Statistics, and Probability.'
+    }
+];
+
+// --- User Functions ---
+export async function getRegisteredUsers(): Promise<User[]> {
+  return Promise.resolve(users);
+}
+
+export async function getUser(email: string): Promise<User | undefined> {
+  return Promise.resolve(users.find(user => user.email === email));
+}
+
+export async function createUser(user: User): Promise<User> {
+  users.push(user);
+  return Promise.resolve(user);
+}
+
+// --- Paper Request Functions ---
+export async function getPaperRequests(): Promise<PaperRequest[]> {
+    return Promise.resolve(paperRequests);
+}
+
+export async function createPaperRequest(request: PaperRequest): Promise<PaperRequest> {
+    paperRequests.push(request);
+    return Promise.resolve(request);
+}

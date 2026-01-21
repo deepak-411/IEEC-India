@@ -1,3 +1,46 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "founder-photo",
+      "description": "Photograph of the founder, Deepak Kumar",
+      "imageUrl": "https://media.licdn.com/dms/image/D5603AQF7uFNVQXHYSg/profile-displayphoto-shrink_400_400/0/1717441175659?e=1723075200&v=beta&t=x3K2tHqD5g_c_U8e3e6w_z_Y_8n_Z_f_7g_X_y_W",
+      "imageHint": "founder portrait"
+    },
+    {
+      "id": "logo",
+      "description": "The official logo for ExamZenith",
+      "imageUrl": "https://media.licdn.com/dms/image/D5603AQExuYb4L7iPDw/profile-displayphoto-shrink_400_400/0/1718280622744?e=1723680000&v=beta&t=4s_g_h_j_k_l_p_o_i_u_y_t_r_e_w_q_a_s_d_f",
+      "imageHint": "company logo"
+    },
+    {
+      "id": "carousel-1",
+      "description": "A blackboard filled with complex mathematical equations.",
+      "imageUrl": "https://images.unsplash.com/photo-1509228627-63e46ea50a75?q=80&w=2070&auto=format&fit=crop",
+      "imageHint": "blackboard equations"
+    },
+    {
+      "id": "carousel-2",
+      "description": "A student writing diligently during an exam in a well-lit hall.",
+      "imageUrl": "https://images.unsplash.com/photo-1543269865-cbf427effbad?q=80&w=2070&auto=format&fit=crop",
+      "imageHint": "student exam"
+    },
+    {
+      "id": "carousel-3",
+      "description": "A close-up of a person's hand writing answers on an exam paper.",
+      "imageUrl": "https://images.unsplash.com/photo-1456743625079-86a97ff8bc82?q=80&w=2070&auto=format&fit=crop",
+      "imageHint": "writing test"
+    },
+    {
+      "id": "carousel-4",
+      "description": "An empty university lecture hall, ready for an exam.",
+      "imageUrl": "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?q=80&w=2070&auto=format&fit=crop",
+      "imageHint": "lecture hall"
+    },
+    {
+      "id": "carousel-5",
+      "description": "A stack of textbooks on a wooden desk.",
+      "imageUrl": "https://images.unsplash.com/photo-1491841550275-5b462bf985ca?q=80&w=2070&auto=format&fit=crop",
+      "imageHint": "textbooks desk"
+    }
+  ]
 }
