@@ -1,7 +1,7 @@
 
-// IMPORTANT: Replace these placeholder values with your actual
-// Firebase project configuration. You can find these in your
-// Firebase project settings.
+// IMPORTANT: This file is configured with the credentials you provided.
+// To use Firebase services, ensure they are enabled in the Firebase Console
+// for project: dev-project-70535
 export const firebaseConfig = {
       apiKey: "AIzaSyAcF_EYkzNQR2fNQjx7it8L-k0yz4KtevY",
       authDomain: "dev-project-70535.firebaseapp.com",
