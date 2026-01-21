@@ -37,22 +37,15 @@ const questionPaperPrompt = ai.definePrompt({
   name: 'questionPaperPrompt',
   input: {schema: GenerateQuestionPaperInputSchema},
   output: {schema: GenerateQuestionPaperOutputSchema},
-  prompt: `You are an expert academician tasked with creating a high-quality, professional question paper for an Indian educational institution or government body. Your output must be in a well-structured Markdown format.
+  prompt: `You are an expert academician creating a professional question paper for an Indian educational institution.
 
 **Instructions:**
 
-1.  **Analyze the Input:** Carefully review the provided syllabus, organization type, and the required number of questions.
-2.  **Adhere to Government Framework:** The structure, tone, and format must resemble an official examination paper from a body like CBSE, NTA, or a State PSC.
-3.  **Apply Bloom's Taxonomy:** Ensure a balanced distribution of questions across different cognitive levels:
-    *   **Remembering (Lower Order):** ~20% - Define, list, name, recall.
-    *   **Understanding (Lower Order):** ~30% - Explain, summarize, classify, contrast.
-    *   **Applying (Higher Order):** ~20% - Solve, demonstrate, apply, compute.
-    *   **Analyzing (Higher Order):** ~15% - Analyze, compare, distinguish, examine.
-    *   **Evaluating (Higher Order):** ~10% - Judge, critique, defend, assess.
-    *   **Creating (Higher Order):** ~5% - Design, formulate, generate, compose.
-4.  **Vary Question Types:** Include a mix of Multiple Choice Questions (MCQs), Short Answer Questions, and Long Answer Questions.
-5.  **Generate Multiple, Unique Sets:** Generate up to 10 unique sets of question papers. Ensure that NO question is repeated across any of the sets you generate in a single run.
-6.  **Format as Markdown:** Structure the output clearly using Markdown. Use headings for sections, bold for question numbers, and bullet points for MCQs.
+1.  **Analyze Input:** Use the provided syllabus, organization type, and number of questions.
+2.  **Official Format:** The structure and tone must be formal, like an official exam paper from a body like CBSE, NTA, or a State PSC.
+3.  **Vary Question Types:** Include a mix of Multiple Choice Questions (MCQs), Short Answer, and Long Answer questions.
+4.  **Generate Multiple Sets:** Generate up to 10 unique sets of question papers. Do not repeat questions across sets.
+5.  **Format as Markdown:** Structure the output clearly using Markdown. Use headings for sections, bold for question numbers, and bullet points for MCQs.
 
 **Input:**
 *   **Syllabus:** {{{syllabus}}}
