@@ -3,7 +3,6 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useToast } from '@/hooks/use-toast';
 import { createUserWithEmailAndPassword } from 'firebase/auth';
 import { doc, setDoc } from 'firebase/firestore';
 import { useAuth, useFirestore } from '@/firebase';
@@ -36,7 +35,6 @@ export default function RegisterPage() {
   const [isPending, setIsPending] = useState(false);
   
   const router = useRouter();
-  const { toast } = useToast();
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -70,36 +68,28 @@ export default function RegisterPage() {
         email: user.email,
       });
 
-      toast({
-        title: 'Registration Successful',
-        description: 'Redirecting you to the login page.',
-      });
       router.push('/login');
     } catch (err: any) {
       let errorMessage = 'Failed to create account.';
-      switch (err.code) {
-        case 'auth/requests-to-this-api-identitytoolkit-method-google.cloud.identitytoolkit.v1.authenticationservice.signinwithpassword-are-blocked':
-            errorMessage = 'Registration failed: Email/Password sign-in is disabled for this project. Please enable it in your Firebase Console.';
+      if (err.code === 'auth/requests-to-this-api-identitytoolkit-method-google.cloud.identitytoolkit.v1.authenticationservice.signinwithpassword-are-blocked') {
+          errorMessage = 'ACTION REQUIRED: Email/Password sign-in is disabled. Please enable it in your Firebase Console under Authentication > Sign-in method.';
+      } else {
+        switch (err.code) {
+          case 'auth/email-already-in-use':
+            errorMessage = 'An account with this email already exists.';
             break;
-        case 'auth/email-already-in-use':
-          errorMessage = 'An account with this email already exists.';
-          break;
-        case 'auth/weak-password':
-          errorMessage = 'The password is too weak. Please use at least 6 characters.';
-          break;
-        case 'auth/api-key-not-valid':
-          errorMessage = 'The Firebase API Key is not valid. Please check your project configuration.';
-          break;
-        default:
-          errorMessage = err.message || 'An unexpected error occurred during registration.';
-          break;
+          case 'auth/weak-password':
+            errorMessage = 'The password is too weak. Please use at least 6 characters.';
+            break;
+          case 'auth/api-key-not-valid':
+            errorMessage = 'The Firebase API Key is not valid. Please check your project configuration.';
+            break;
+          default:
+            errorMessage = err.message || 'An unexpected error occurred during registration.';
+            break;
+        }
       }
       setError(errorMessage);
-      toast({
-        title: 'Registration Failed',
-        description: errorMessage,
-        variant: 'destructive',
-      });
     } finally {
       setIsPending(false);
     }

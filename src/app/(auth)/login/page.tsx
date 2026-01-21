@@ -11,7 +11,6 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter }
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Logo } from '@/components/logo';
-import { useToast } from '@/hooks/use-toast';
 
 function SubmitButton({ isPending, text }: { isPending: boolean, text: string }) {
   return (
@@ -29,7 +28,6 @@ export default function LoginPage() {
   const [isPending, setIsPending] = useState(false);
   
   const router = useRouter();
-  const { toast } = useToast();
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -50,31 +48,27 @@ export default function LoginPage() {
       }
     } catch (error: any) {
         let errorMessage = `An unexpected error occurred during login.`;
-        switch (error.code) {
-            case 'auth/requests-to-this-api-identitytoolkit-method-google.cloud.identitytoolkit.v1.authenticationservice.signinwithpassword-are-blocked':
-                errorMessage = 'Email/Password sign-in is disabled. Please enable it in your Firebase Console under Authentication > Sign-in method.';
-                break;
-            case 'auth/user-not-found':
-            case 'auth/invalid-credential':
-                errorMessage = `No account found with this email. Please check for typos or register.`;
-                if (isAdminLogin) errorMessage = 'Admin account does not exist.';
-                break;
-            case 'auth/wrong-password':
-                errorMessage = `The password you entered is incorrect. Please try again.`;
-                break;
-            case 'auth/api-key-not-valid':
-                errorMessage = 'The Firebase API Key is not valid. Please check your project configuration.';
-                break;
-            default:
-                errorMessage = error.message || `An unexpected error occurred during login.`;
-                break;
+        if (error.code === 'auth/requests-to-this-api-identitytoolkit-method-google.cloud.identitytoolkit.v1.authenticationservice.signinwithpassword-are-blocked') {
+            errorMessage = 'ACTION REQUIRED: Email/Password sign-in is disabled. Please enable it in your Firebase Console under Authentication > Sign-in method.';
+        } else {
+            switch (error.code) {
+                case 'auth/user-not-found':
+                case 'auth/invalid-credential':
+                    errorMessage = `No account found with this email. Please check for typos or register.`;
+                    if (isAdminLogin) errorMessage = 'Admin account does not exist.';
+                    break;
+                case 'auth/wrong-password':
+                    errorMessage = `The password you entered is incorrect. Please try again.`;
+                    break;
+                case 'auth/api-key-not-valid':
+                    errorMessage = 'The Firebase API Key is not valid. Please check your project configuration.';
+                    break;
+                default:
+                    errorMessage = error.message || `An unexpected error occurred during login.`;
+                    break;
+            }
         }
         setError(errorMessage);
-        toast({
-            title: `${isAdminLogin ? 'Admin' : 'Organization'} Login Failed`,
-            description: errorMessage,
-            variant: 'destructive',
-        });
     } finally {
       setIsPending(false);
     }

@@ -1,7 +1,7 @@
 'use server';
 
 /**
- * @fileOverview AI flow for generating question papers based on syllabus and number of questions.
+ * @fileOverview A flow for generating question papers.
  *
  * - generateQuestionPaper - Generates a question paper based on the provided input.
  * - GenerateQuestionPaperInput - Input type for the generateQuestionPaper function.
@@ -33,15 +33,6 @@ export async function generateQuestionPaper(
   return generateQuestionPaperFlow(input);
 }
 
-// This prompt is no longer used by the flow.
-const questionPaperPrompt = ai.definePrompt({
-  name: 'questionPaperPrompt',
-  input: {schema: GenerateQuestionPaperInputSchema},
-  output: {schema: GenerateQuestionPaperOutputSchema},
-  prompt: `Generate a question paper based on the provided syllabus and number of questions.`,
-});
-
-// The flow is redefined to return a static response, completely removing the AI generation "algorithm".
 const generateQuestionPaperFlow = ai.defineFlow(
   {
     name: 'generateQuestionPaperFlow',
@@ -50,9 +41,9 @@ const generateQuestionPaperFlow = ai.defineFlow(
   },
   async input => {
     const staticPaper = `
-# Sample Question Paper (Algorithm Removed)
+# Sample Question Paper
 
-This is a static question paper. The AI generation algorithm has been removed as requested.
+This is a static placeholder question paper. The AI generation feature has been disabled.
 
 - **Organization Type:** ${input.organizationType}
 - **Number of Questions:** ${input.numberOfQuestions}
@@ -61,10 +52,9 @@ This is a static question paper. The AI generation algorithm has been removed as
 
 ### Sample Questions
 
-1.  What is the primary topic of the syllabus?
-2.  Define the second key term from the notes.
-3.  Explain the main concept from the third paragraph of the syllabus.
-
+1.  Sample Question One
+2.  Sample Question Two
+3.  Sample Question Three
 `;
     return { questionPaper: staticPaper };
   }
