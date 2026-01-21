@@ -1,10 +1,11 @@
 'use client';
 
-import { createContext, useContext, useEffect, useState, ReactNode } from 'react';
-import { onAuthStateChanged, User } from 'firebase/auth';
-import { auth, db } from '@/firebase';
+import { useEffect, useState } from 'react';
+import { onAuthStateChanged, User as FirebaseUser } from 'firebase/auth';
 import { doc, getDoc } from 'firebase/firestore';
-import { OrganizationProfile } from '@/app/lib/auth';
+import { useAuth, useFirestore } from '@/firebase/provider';
+import type { OrganizationProfile } from './types';
+
 
 export type UserSession = {
   uid: string;
@@ -13,19 +14,15 @@ export type UserSession = {
   profile: OrganizationProfile | null;
 };
 
-const AuthContext = createContext<{ user: UserSession | null; loading: boolean }>({
-  user: null,
-  loading: true,
-});
-
-export const AuthProvider = ({ children }: { children: ReactNode }) => {
+export const useUser = () => {
+  const auth = useAuth();
+  const db = useFirestore();
   const [user, setUser] = useState<UserSession | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, async (firebaseUser: User | null) => {
+    const unsubscribe = onAuthStateChanged(auth, async (firebaseUser: FirebaseUser | null) => {
       if (firebaseUser) {
-        // Hardcoded admin check
         if (firebaseUser.email === 'dk3624897@gmail.com') {
              setUser({
                 uid: firebaseUser.uid,
@@ -48,8 +45,6 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
                     profile: userDoc.data() as OrganizationProfile
                 });
             } else {
-                 // If profile doesn't exist, this is an incomplete registration.
-                 // For robustness, treat as logged out.
                  setUser(null);
             }
         }
@@ -60,9 +55,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     });
 
     return () => unsubscribe();
-  }, []);
+  }, [auth, db]);
 
-  return <AuthContext.Provider value={{ user, loading }}>{children}</AuthContext.Provider>;
+  return { user, loading };
 };
-
-export const useAuth = () => useContext(AuthContext);

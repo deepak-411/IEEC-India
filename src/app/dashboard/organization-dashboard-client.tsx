@@ -2,7 +2,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { collection, addDoc, query, where, getDocs, serverTimestamp, orderBy } from 'firebase/firestore';
 import { db } from '@/firebase';
-import { useAuth } from '@/contexts/auth-context';
+import { useUser } from '@/firebase';
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -23,7 +23,7 @@ type PaperRequest = {
 };
 
 export function OrganizationDashboardClient() {
-    const { user, loading: authLoading } = useAuth();
+    const { user, loading: authLoading } = useUser();
     const [requests, setRequests] = useState<PaperRequest[]>([]);
     const [loadingData, setLoadingData] = useState(true);
     const [isSubmitting, setIsSubmitting] = useState(false);

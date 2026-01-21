@@ -9,7 +9,7 @@ import { auth } from '@/firebase';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { Logo } from '@/components/logo';
-import { UserSession } from '@/app/lib/auth';
+import { UserSession } from '@/firebase';
 
 interface SidebarProps extends React.HTMLAttributes<HTMLDivElement> {
   user: UserSession;
