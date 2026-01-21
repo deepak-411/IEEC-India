@@ -16,7 +16,7 @@ export function Footer() {
             <div>
               <h3 className="font-semibold mb-2">Platform</h3>
               <ul className="space-y-2 text-sm">
-                <li><Link href="/home#offerings" className="text-muted-foreground hover:text-primary">Features</Link></li>
+                <li><Link href="/#offerings" className="text-muted-foreground hover:text-primary">Features</Link></li>
                 <li><Link href="/register" className="text-muted-foreground hover:text-primary">Register</Link></li>
                 <li><Link href="/login" className="text-muted-foreground hover:text-primary">Login</Link></li>
               </ul>
