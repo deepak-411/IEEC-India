@@ -49,7 +49,7 @@ export default function LoginPage() {
           case 'auth/identity-toolkit-api-has-not-been-used-in-project':
           case 'auth/operation-not-allowed':
           case 'auth/requests-to-this-api-identitytoolkit-method-google.cloud.identitytoolkit.v1.authenticationservice.signinwithpassword-are-blocked':
-              errorMessage = 'Email/Password sign-in is not enabled for this project. Please enable it in the Firebase console.';
+              errorMessage = 'ACTION REQUIRED: Email/Password sign-in is disabled in your Firebase project. To fix this, go to the Firebase Console -> Authentication -> Sign-in method, and enable the "Email/Password" provider.';
               break;
           default:
               errorMessage = error.message || `An unexpected error occurred during login.`;
@@ -106,7 +106,7 @@ export default function LoginPage() {
             <Label htmlFor="password">Password</Label>
             <Input id="password" type="password" name="password" required value={password} onChange={(e) => setPassword(e.target.value)} />
           </div>
-          {error && <p className="text-sm text-destructive">{error}</p>}
+          {error && <p className="text-sm text-destructive font-semibold p-2 bg-destructive/10 rounded-md">{error}</p>}
         </CardContent>
         <CardFooter className="flex flex-col gap-4">
           <SubmitButton isPending={isPending} text="Sign In" />

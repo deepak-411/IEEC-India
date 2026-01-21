@@ -90,7 +90,7 @@ export default function RegisterPage() {
         case 'auth/identity-toolkit-api-has-not-been-used-in-project':
         case 'auth/operation-not-allowed':
         case 'auth/requests-to-this-api-identitytoolkit-method-google.cloud.identitytoolkit.v1.authenticationservice.signinwithpassword-are-blocked':
-            errorMessage = 'Email/Password sign-in is not enabled for this project. Please enable it in the Firebase console.';
+            errorMessage = 'ACTION REQUIRED: Email/Password sign-in is disabled in your Firebase project. To fix this, go to the Firebase Console -> Authentication -> Sign-in method, and enable the "Email/Password" provider.';
             break;
         default:
           errorMessage = err.message || 'An unexpected error occurred during registration.';
@@ -147,7 +147,7 @@ export default function RegisterPage() {
             <Label htmlFor="confirmPassword">Confirm Password</Label>
             <Input id="confirmPassword" type="password" name="confirmPassword" required value={confirmPassword} onChange={e => setConfirmPassword(e.target.value)} />
           </div>
-           {error && <p className="text-sm text-destructive">{error}</p>}
+           {error && <p className="text-sm text-destructive font-semibold p-2 bg-destructive/10 rounded-md">{error}</p>}
         </CardContent>
         <CardFooter className="flex flex-col gap-4">
           <SubmitButton isPending={isPending} />
