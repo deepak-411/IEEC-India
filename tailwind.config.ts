@@ -21,6 +21,9 @@ export default {
         body: ['PT Sans', 'sans-serif'],
       },
       colors: {
+        saffron: '#FF9933',
+        'india-green': '#138808',
+        'chakra-blue': '#000080',
         background: 'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',
         card: {
