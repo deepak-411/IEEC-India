@@ -37,8 +37,8 @@ export async function loginAction(prevState: any, formData: FormData) {
     return { error: 'Invalid email or password.' };
   }
   
-  // For prototype, any registered user can log in with a generic password
-  if (user && password === 'password123') {
+  // In a real app, you would compare hashed passwords.
+  if (user && user.password && password === user.password) {
      cookies().set('session', JSON.stringify({ email: user.email, role: 'organization', name: user.organizationName }), {
       httpOnly: true,
       maxAge: MAX_AGE,
