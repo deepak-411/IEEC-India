@@ -27,11 +27,11 @@ export async function loginAction(prevState: any, formData: FormData) {
       maxAge: MAX_AGE,
       path: '/',
     });
-    return redirect('/dashboard/admin');
+    redirect('/dashboard/admin');
   }
 
   // Simulated organization login
-  const user = await getUser(email);
+  const user = await getUser(email.toLowerCase());
 
   if (!user) {
     return { error: 'Invalid email or password.' };
@@ -44,7 +44,7 @@ export async function loginAction(prevState: any, formData: FormData) {
       maxAge: MAX_AGE,
       path: '/',
     });
-    return redirect('/dashboard');
+    redirect('/dashboard');
   }
 
   return { error: 'Invalid email or password.' };
@@ -72,7 +72,7 @@ export async function registerAction(prevState: any, formData: FormData) {
   
   const { organizationName, organizationType, email, password } = validation.data;
 
-  const existingUser = await getUser(email);
+  const existingUser = await getUser(email.toLowerCase());
   if (existingUser) {
     return { error: 'An account with this email already exists.' };
   }
@@ -82,15 +82,15 @@ export async function registerAction(prevState: any, formData: FormData) {
       id: Date.now().toString(),
       organizationName,
       organizationType,
-      email,
+      email: email.toLowerCase(),
       password, // In a real app, you would hash this
     });
-    
-    // For prototype, redirect to login after successful registration
-    return redirect('/login');
   } catch (e) {
     return { error: 'Failed to create account.' };
   }
+  
+  // For prototype, redirect to login after successful registration
+  redirect('/login');
 }
 
 export async function logoutAction() {
