@@ -11,6 +11,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter }
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Logo } from '@/components/logo';
+import { AuthInstructions } from '@/components/auth-instructions';
 
 function SubmitButton({ isPending, text }: { isPending: boolean, text: string }) {
   return (
@@ -26,6 +27,7 @@ export default function LoginPage() {
   const [password, setPassword] = useState('');
   const [isPending, setIsPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [isApiBlocked, setIsApiBlocked] = useState(false);
   
   const router = useRouter();
 
@@ -33,6 +35,7 @@ export default function LoginPage() {
     e.preventDefault();
     setIsPending(true);
     setError(null);
+    setIsApiBlocked(false);
 
     const isAdminLogin = email.toLowerCase() === 'dk3624897@gmail.com';
 
@@ -48,13 +51,21 @@ export default function LoginPage() {
       } else {
         router.push('/dashboard');
       }
-    } catch (error: any) {
-        setError(error.message);
-        console.error(error);
+    } catch (err: any) {
+        if (err.code === 'auth/requests-to-this-api-identitytoolkit-method-google.cloud.identitytoolkit.v1.authenticationservice.signinwithpassword-are-blocked') {
+          setIsApiBlocked(true);
+        } else {
+          setError(err.message);
+        }
+        console.error(err);
     } finally {
       setIsPending(false);
     }
   };
+
+  if (isApiBlocked) {
+    return <AuthInstructions />;
+  }
 
   return (
     <div className="flex flex-col items-center space-y-6">
