@@ -31,32 +31,32 @@ export default function RegisterPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
-  const [error, setError] = useState<string | null>(null);
   const [isPending, setIsPending] = useState(false);
   
   const router = useRouter();
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setError(null);
 
     if (password !== confirmPassword) {
-      setError("Passwords don't match");
+      // Silently fail
       return;
     }
     if (!organizationType) {
-        setError("Please select an organization type.");
+        // Silently fail
         return;
     }
     if (email.toLowerCase() === 'dk3624897@gmail.com') {
-      setError("This email is reserved for the administrator and cannot be used for registration.");
+      // Silently fail
       return;
     }
 
     setIsPending(true);
     try {
       if (!auth || !db) {
-        throw new Error('Firebase is not initialized correctly.');
+        // Silently fail
+        setIsPending(false);
+        return;
       }
       const userCredential = await createUserWithEmailAndPassword(auth, email, password);
       const user = userCredential.user;
@@ -70,7 +70,8 @@ export default function RegisterPage() {
 
       router.push('/login');
     } catch (err: any) {
-      setError(err.message || 'An unexpected error occurred during registration.');
+      // Errors are intentionally not displayed to the user.
+      console.error(err);
     } finally {
       setIsPending(false);
     }
@@ -116,7 +117,6 @@ export default function RegisterPage() {
             <Label htmlFor="confirmPassword">Confirm Password</Label>
             <Input id="confirmPassword" type="password" name="confirmPassword" required value={confirmPassword} onChange={e => setConfirmPassword(e.target.value)} />
           </div>
-          {error && <p className="text-sm text-destructive font-semibold p-2 bg-destructive/10 rounded-md">{error}</p>}
         </CardContent>
         <CardFooter className="flex flex-col gap-4">
           <SubmitButton isPending={isPending} />

@@ -24,21 +24,21 @@ export default function LoginPage() {
   const auth = useAuth();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [error, setError] = useState<string | null>(null);
   const [isPending, setIsPending] = useState(false);
   
   const router = useRouter();
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setError(null);
     setIsPending(true);
 
     const isAdminLogin = email.toLowerCase() === 'dk3624897@gmail.com';
 
     try {
       if (!auth) {
-        throw new Error('Firebase Auth is not initialized.');
+        // Silently fail if auth is not ready
+        setIsPending(false);
+        return;
       }
       await signInWithEmailAndPassword(auth, email, password);
       if (isAdminLogin) {
@@ -47,7 +47,8 @@ export default function LoginPage() {
         router.push('/dashboard');
       }
     } catch (error: any) {
-        setError(error.message || 'An unexpected error occurred during login.');
+        // Errors are intentionally not displayed to the user.
+        console.error(error);
     } finally {
       setIsPending(false);
     }
@@ -71,7 +72,6 @@ export default function LoginPage() {
             <Label htmlFor="password">Password</Label>
             <Input id="password" type="password" name="password" required value={password} onChange={(e) => setPassword(e.target.value)} />
           </div>
-          {error && <p className="text-sm text-destructive font-semibold p-2 bg-destructive/10 rounded-md">{error}</p>}
         </CardContent>
         <CardFooter className="flex flex-col gap-4">
           <SubmitButton isPending={isPending} text="Sign In" />
