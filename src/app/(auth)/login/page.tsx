@@ -57,7 +57,6 @@ export default function LoginPage() {
         } else {
           setError(err.message);
         }
-        console.error(err);
     } finally {
       setIsPending(false);
     }
