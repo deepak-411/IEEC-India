@@ -32,29 +32,34 @@ export default function RegisterPage() {
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [isPending, setIsPending] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   
   const router = useRouter();
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    setIsPending(true);
+    setError(null);
 
     if (password !== confirmPassword) {
-      // Silently fail
+      setError("Passwords do not match.");
+      setIsPending(false);
       return;
     }
     if (!organizationType) {
-        // Silently fail
+        setError("Please select an organization type.");
+        setIsPending(false);
         return;
     }
     if (email.toLowerCase() === 'dk3624897@gmail.com') {
-      // Silently fail
+      setError("This email is reserved for administration.");
+      setIsPending(false);
       return;
     }
 
-    setIsPending(true);
     try {
       if (!auth || !db) {
-        // Silently fail
+        setError("Authentication service is not available. Please try again later.");
         setIsPending(false);
         return;
       }
@@ -70,7 +75,7 @@ export default function RegisterPage() {
 
       router.push('/login');
     } catch (err: any) {
-      // Errors are intentionally not displayed to the user.
+      setError(err.message);
       console.error(err);
     } finally {
       setIsPending(false);
@@ -89,11 +94,11 @@ export default function RegisterPage() {
         <CardContent className="grid gap-4">
           <div className="grid gap-2">
             <Label htmlFor="organizationName">Organization Name</Label>
-            <Input id="organizationName" name="organizationName" placeholder="e.g., Delhi Public School" required value={organizationName} onChange={e => setOrganizationName(e.target.value)} />
+            <Input id="organizationName" name="organizationName" placeholder="e.g., Delhi Public School" required value={organizationName} onChange={e => { setOrganizationName(e.target.value); setError(null); }} />
           </div>
           <div className="grid gap-2">
             <Label htmlFor="organizationType">Organization Type</Label>
-            <Select name="organizationType" required onValueChange={setOrganizationType} value={organizationType}>
+            <Select name="organizationType" required onValueChange={value => { setOrganizationType(value); setError(null); }} value={organizationType}>
               <SelectTrigger id="organizationType">
                 <SelectValue placeholder="Select type" />
               </SelectTrigger>
@@ -107,16 +112,19 @@ export default function RegisterPage() {
           </div>
           <div className="grid gap-2">
             <Label htmlFor="email">Official Email</Label>
-            <Input id="email" type="email" name="email" placeholder="principal@example.com" required value={email} onChange={e => setEmail(e.target.value)} />
+            <Input id="email" type="email" name="email" placeholder="principal@example.com" required value={email} onChange={e => { setEmail(e.target.value); setError(null); }} />
           </div>
           <div className="grid gap-2">
             <Label htmlFor="password">Password</Label>
-            <Input id="password" type="password" name="password" required value={password} onChange={e => setPassword(e.target.value)} />
+            <Input id="password" type="password" name="password" required value={password} onChange={e => { setPassword(e.target.value); setError(null); }} />
           </div>
           <div className="grid gap-2">
             <Label htmlFor="confirmPassword">Confirm Password</Label>
-            <Input id="confirmPassword" type="password" name="confirmPassword" required value={confirmPassword} onChange={e => setConfirmPassword(e.target.value)} />
+            <Input id="confirmPassword" type="password" name="confirmPassword" required value={confirmPassword} onChange={e => { setConfirmPassword(e.target.value); setError(null); }} />
           </div>
+          {error && (
+            <p className="text-sm font-medium text-destructive">{error}</p>
+          )}
         </CardContent>
         <CardFooter className="flex flex-col gap-4">
           <SubmitButton isPending={isPending} />

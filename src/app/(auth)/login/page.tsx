@@ -25,18 +25,20 @@ export default function LoginPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [isPending, setIsPending] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   
   const router = useRouter();
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsPending(true);
+    setError(null);
 
     const isAdminLogin = email.toLowerCase() === 'dk3624897@gmail.com';
 
     try {
       if (!auth) {
-        // Silently fail if auth is not ready
+        setError("Authentication service is not available. Please try again later.");
         setIsPending(false);
         return;
       }
@@ -47,7 +49,7 @@ export default function LoginPage() {
         router.push('/dashboard');
       }
     } catch (error: any) {
-        // Errors are intentionally not displayed to the user.
+        setError(error.message);
         console.error(error);
     } finally {
       setIsPending(false);
@@ -66,12 +68,15 @@ export default function LoginPage() {
         <CardContent className="grid gap-4">
           <div className="grid gap-2">
             <Label htmlFor="email">Email</Label>
-            <Input id="email" type="email" name="email" placeholder="officer@example.com" required value={email} onChange={(e) => setEmail(e.target.value)} />
+            <Input id="email" type="email" name="email" placeholder="officer@example.com" required value={email} onChange={(e) => { setEmail(e.target.value); setError(null); }} />
           </div>
           <div className="grid gap-2">
             <Label htmlFor="password">Password</Label>
-            <Input id="password" type="password" name="password" required value={password} onChange={(e) => setPassword(e.target.value)} />
+            <Input id="password" type="password" name="password" required value={password} onChange={(e) => { setPassword(e.target.value); setError(null); }} />
           </div>
+          {error && (
+            <p className="text-sm font-medium text-destructive">{error}</p>
+          )}
         </CardContent>
         <CardFooter className="flex flex-col gap-4">
           <SubmitButton isPending={isPending} text="Sign In" />
