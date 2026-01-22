@@ -1,43 +1,40 @@
 'use client';
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { HardHat } from 'lucide-react';
 
 export function AuthInstructions() {
   return (
     <div className="flex min-h-screen flex-col items-center justify-center bg-background p-4">
-      <Card className="w-full max-w-lg">
+      <Card className="w-full max-w-lg border-destructive">
         <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-xl">
-            <HardHat className="w-6 h-6 text-destructive" />
-            Configuration Required
+          <CardTitle className="flex items-center gap-3 text-xl font-bold text-destructive">
+            <HardHat className="w-8 h-8" />
+            ACTION REQUIRED: Enable Sign-In Method
           </CardTitle>
-          <CardDescription>
-            Your app is correctly coded, but your Firebase project is blocking logins.
+          <CardDescription className="pt-2">
+            The code is correct, but your Firebase project is blocking logins. 
+            <span className="font-bold"> This cannot be fixed with code.</span> You must enable it in the Firebase Console.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
-          <Alert variant="destructive">
-            <AlertTitle className="font-bold">Error: Email/Password Sign-In is Disabled</AlertTitle>
-            <AlertDescription>
-              The error <code className="font-mono text-xs">auth/...are-blocked</code> means you must enable this provider in the Firebase Console.
-            </AlertDescription>
-          </Alert>
-
-          <div className="space-y-2 text-sm">
-              <p className="font-bold">Please follow these steps to fix this:</p>
-              <ol className="list-decimal list-inside space-y-2 rounded-md border p-4 bg-muted/50">
-                  <li>Go to the <a href="https://console.firebase.google.com/" target="_blank" rel="noopener noreferrer" className="underline text-primary">Firebase Console</a>.</li>
-                  <li>Select your project: <code className="font-mono text-xs bg-muted px-1 py-0.5 rounded">dev-project-70535</code>.</li>
-                  <li>In the left menu, go to <span className="font-semibold">Authentication</span> (under the "Build" section).</li>
-                  <li>Click the <span className="font-semibold">Sign-in method</span> tab.</li>
-                  <li>Find <span className="font-semibold">Email/Password</span> in the list and click the pencil icon to edit.</li>
-                  <li>Toggle the switch to <span className="font-semibold text-primary">Enable</span> it and click <span className="font-semibold">Save</span>.</li>
-              </ol>
-          </div>
-          <p className="text-xs text-muted-foreground pt-4">
-            Once you have enabled this setting, please refresh this page to sign in. This is a one-time setup step for your Firebase project. This action cannot be performed from the code.
+          <p className="text-md font-bold">Follow these 4 steps to fix this:</p>
+          <ol className="list-decimal list-inside space-y-3 rounded-md border-2 border-dashed border-primary/50 p-6 bg-muted/50 text-base">
+              <li>
+                Go to the <a href="https://console.firebase.google.com/" target="_blank" rel="noopener noreferrer" className="font-bold underline text-primary">Firebase Console</a>.
+              </li>
+              <li>
+                Select your project: <code className="font-mono bg-muted px-1.5 py-1 rounded">dev-project-70535</code>.
+              </li>
+              <li>
+                Navigate to <span className="font-semibold">Authentication &gt; Sign-in method</span>.
+              </li>
+              <li>
+                Find <span className="font-semibold">Email/Password</span>, click the pencil icon, <span className="font-semibold text-primary">Enable</span> it, and click <span className="font-semibold">Save</span>.
+              </li>
+          </ol>
+          <p className="text-sm text-muted-foreground pt-4 text-center">
+            After enabling, refresh this page. This is a one-time setup for your project.
           </p>
         </CardContent>
       </Card>
